@@ -18,7 +18,9 @@ class Settings(BaseSettings):
     )
 
     # --- Secrets (required / optional) ---
-    groq_api_key: SecretStr
+    hybrid: bool = False
+    generate: bool = False
+    groq_api_key: SecretStr = SecretStr("")
     qdrant_api_key: Optional[SecretStr] = None
 
     # --- LLM ---
@@ -60,9 +62,7 @@ class Settings(BaseSettings):
     @classmethod
     def _groq_key_must_be_real(cls, v: SecretStr) -> SecretStr:
         value = v.get_secret_value().strip()
-        if not value or value == "your_groq_api_key_here":
-            raise ValueError("GROQ_API_KEY is missing or still the placeholder")
-        return v
+        return SecretStr("" if value == "your_groq_api_key_here" else value)
 
     @field_validator("qdrant_api_key", mode="before")
     @classmethod
@@ -82,6 +82,8 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def _cross_field_checks(self) -> "Settings":
+        if self.generate and not self.groq_api_key.get_secret_value():
+            raise ValueError("Generation requires GROQ_API_KEY")
         if self.chunk_overlap >= self.chunk_size:
             raise ValueError("chunk_overlap must be smaller than chunk_size")
         if self.final_top_k > self.rerank_top_n:

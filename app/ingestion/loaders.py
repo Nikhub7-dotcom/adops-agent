@@ -145,9 +145,34 @@ def load_text(path: Path, entry: SourceEntry) -> list[DocumentSection]:
     return builder.build()
 
 
+def load_pdf(path: Path, entry: SourceEntry) -> list[DocumentSection]:
+    from collections import Counter
+    from pypdf import PdfReader
+
+    pages = [[normalize_text(line) for line in page.extract_text().splitlines()
+              if line.strip()] for page in PdfReader(path).pages]
+    margins = Counter(line for lines in pages for line in set(lines[:2] + lines[-2:]))
+    builder = SectionBuilder(entry)
+    for number, lines in enumerate(pages, 1):
+        if sum(bool(re.search(r"\.{4,}\s*\d+$", line)) for line in lines) >= 3:
+            continue
+        builder.set_page(number)
+        for i, line in enumerate(lines):
+            if i < 2 or i >= len(lines) - 2:
+                if re.search(r"2019 IAB Technology Laboratory|VAST_v4\.2", line) or margins[line] >= max(3, len(pages) // 4) or line.isdigit():
+                    continue
+            heading = re.fullmatch(r"([1-9](?:\.\d+)*)\.?\s+[A-Z][^.]{1,80}", line)
+            if heading:
+                builder.start_section(1 + heading[1].count("."), line)
+            else:
+                builder.add_line(line)
+    return builder.build()
+
+
 # ---------------------------------------------------------------- Dispatch
 
 LOADERS: dict[str, Callable[[Path, SourceEntry], list[DocumentSection]]] = {
+    "pdf": load_pdf,
     "html": load_html,
     "txt": load_text,
 }

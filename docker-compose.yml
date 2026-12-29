@@ -1,0 +1,28 @@
+services:
+  api:
+    build:
+      context: .
+      args:
+        HYBRID: ${HYBRID:-false}
+    environment:
+      HYBRID: ${HYBRID:-false}
+      GENERATE: ${GENERATE:-false}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      QDRANT_URL: http://qdrant:6333
+    volumes:
+      - ./data:/srv/data
+    ports: ["127.0.0.1:8000:8000"]
+  ui:
+    build: .
+    command: streamlit run frontend/main.py --server.address 0.0.0.0
+    environment:
+      API_URL: http://api:8000
+    ports: ["127.0.0.1:8501:8501"]
+    depends_on: [api]
+  qdrant:
+    image: qdrant/qdrant:v1.14.1
+    profiles: [hybrid]
+    volumes:
+      - vectors:/qdrant/storage
+volumes:
+  vectors:

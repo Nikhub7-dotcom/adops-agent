@@ -1,0 +1,24 @@
+name: adops-demo
+services:
+  api:
+    build: .
+    volumes:
+      - ./data:/srv/data:ro
+      - index:/srv/data/indexes
+    command: sh -c "python -m app.search && uvicorn app.api:app --host 0.0.0.0"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      retries: 30
+  ui:
+    build: .
+    command: streamlit run frontend/main.py --server.address 0.0.0.0 --browser.gatherUsageStats false
+    environment:
+      API_URL: http://api:8000
+      DEMO_PASSWORD: ${DEMO_PASSWORD:?Set a demo password}
+    ports: ["127.0.0.1:8502:8501"]
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  index:
