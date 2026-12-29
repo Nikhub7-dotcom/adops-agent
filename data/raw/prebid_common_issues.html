@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html class="html--no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="_SMhyxJ4MnU9eTUQQNMUwU5W18T5tjNF7A6mumIci-A" name="google-site-verification"/>
+<meta content="Header Bidding, Advanced Bidding, Header Bid, Pre-bid" name="keywords"/>
+<meta content="Common Issues for developers implementing Prebid.js Header Bidding." name="description"/>
+<link href="/assets/images/favicon.ico" rel="shortcut icon" type="image/x-icon"/>
+<title>Common Issues for Header Bidding</title>
+
+
+<link href="/assets/css/main-bundle.css?v=11" rel="stylesheet"/>
+
+<link href="/assets/images/favicon.png" rel="icon"/>
+<link href="/assets/images/apple-touch-icon.png" rel="apple-touch-icon"/>
+
+<link href="/dev-docs/common-issues.md" rel="alternate" title="Markdown source" type="text/markdown"/>
+
+<link href="/pagefind/pagefind-component-ui.css" rel="stylesheet"/>
+<style>
+      :root {
+        --pf-outline-focus: #3e86c3;
+        --pf-modal-max-width: 720px;
+        --pf-result-title-font-size: 15px;
+        --pf-font: inherit;
+      }
+      .pb-header .c-search { display: flex; align-items: center; height: 100%; }
+    </style>
+<link href="/assets/css/prism.css" rel="stylesheet"/>
+</head>
+<body>
+<header class="pb-header">
+<nav class="navbar navbar-expand-lg navbar-dark">
+<div class="container">
+<a class="navbar-brand" href="/index.html"><img alt="Prebid Logo" src="/assets/images/prebid-logo-knockout.svg"/></a>
+<button aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-target="#navbarSupportedContent" data-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="navbar-collapse collapse" id="navbarSupportedContent">
+<ul class="navbar-nav ml-md-auto">
+
+<li class="nav-item dropdown nav-item--overview">
+<a aria-expanded="false" aria-haspopup="true" class="nav-link dropdown-toggle pb-mobile-dropdown nav-link--overview" data-prebidclickid="0" data-toggle="dropdown" href="#" id="0" role="button">
+              Overview
+            </a>
+
+<div aria-labelledby="0" class="dropdown-menu dropdown-menu--overview">
+
+
+
+<div class="dropdown-section">
+<a class="dropdown-item dropdown-item--heading pb-menu-click" data-prebidclickid="" href="/overview/intro.html">Introduction</a>
+</div>
+<div class="dropdown-section">
+<a class="dropdown-item dropdown-item--heading pb-menu-click" data-prebidclickid="" href="/developers.html">Developers</a>
+</div>
+<div class="dropdown-section">
+<a class="dropdown-item dropdown-item--heading pb-menu-click" data-prebidclickid="" href="/adops/before-you-start.html">Ad Ops</a>
+</div>
+
+
+
+
+</div>
+</li>
+<li class="nav-item dropdown nav-item--product">
+<a aria-expanded="false" aria-haspopup="true" class="nav-link dropdown-toggle pb-mobile-dropdown nav-link--product" data-prebidclickid="1" data-toggle="dropdown" href="#" id="1" role="button">
+              Product
+            </a>
+
+<div aria-labelledby="1" class="dropdown-menu dropdown-menu--product">
+
+
+
+<div class="dropdown-section">
+<a class="dropdown-item dropdown-item--heading pb-menu-click" data-prebidclickid="prebidjs" href="/prebid/prebidjs.html">Prebid.js</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="prebidjs" href="/dev-docs/modules/index.html">Modules</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="prebidjs" href="/dev-docs/publisher-api-reference.html">Publisher API</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="prebidjs" href="/dev-docs/bidders.html">Bidder Params</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="prebidjs" href="/overview/analytics.html">Analytics</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="prebidjs" href="/dev-docs/plugins/index.html">Plugins</a>
+</div>
+
+
+<div class="dropdown-section">
+<a class="dropdown-item dropdown-item--heading pb-menu-click" data-prebidclickid="" href="/prebid-server/overview/prebid-server-overview.html">Prebid Server</a>
+</div>
+
+
+<div class="dropdown-section">
+<a class="dropdown-item dropdown-item--heading pb-menu-click" data-prebidclickid="" href="/prebid-mobile/prebid-mobile.html">Prebid Mobile</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="" href="/prebid-mobile/pbm-api/ios/code-integration-ios.html">iOS</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="" href="/prebid-mobile/pbm-api/android/code-integration-android.html">Android</a>
+</div>
+
+
+<div class="dropdown-section">
+<a class="dropdown-item dropdown-item--heading pb-menu-click" data-prebidclickid="" href="/formats/formats.html">Formats</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="" href="/formats/display.html">Display</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="" href="/formats/video.html">Video</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="" href="/formats/native.html">Native</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="" href="/formats/amp.html">AMP</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="" href="/formats/multiformat.html">Multi-Format</a>
+</div>
+</div>
+</li>
+<li class="nav-item dropdown nav-item--support">
+<a aria-expanded="false" aria-haspopup="true" class="nav-link dropdown-toggle pb-mobile-dropdown nav-link--support" data-prebidclickid="2" data-toggle="dropdown" href="#" id="2" role="button">
+              Support
+            </a>
+
+<div aria-labelledby="2" class="dropdown-menu dropdown-menu--support">
+
+
+
+<div class="dropdown-section">
+<a class="dropdown-item dropdown-item--heading pb-menu-click" data-prebidclickid="" href="/adops/before-you-start.html">Ad Ops</a>
+</div>
+
+
+<div class="dropdown-section">
+<a class="dropdown-item dropdown-item--heading pb-menu-click" data-prebidclickid="" href="/developers.html">Developers</a>
+</div>
+
+
+<div class="dropdown-section">
+<a class="dropdown-item dropdown-item--heading pb-menu-click" data-prebidclickid="" href="/support/index.html">Help</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="" href="/troubleshooting/troubleshooting.html">Troubleshooting</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="" href="/debugging/debugging.html">Debugging Extension</a>
+</div>
+
+
+<div class="dropdown-section">
+<a class="dropdown-item dropdown-item--heading pb-menu-click" data-prebidclickid="" href="/faq/faq.html">FAQ</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="" href="/dev-docs/faq.html">Prebid.js</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="" href="/faq/prebid-server-faq.html">Prebid Server</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="" href="/faq/prebid-mobile-faq.html">Prebid Mobile</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="" href="/dev-docs/release-notes.html">Release Notes</a>
+</div>
+</div>
+</li>
+<li class="nav-item dropdown nav-item--download">
+<a aria-expanded="false" aria-haspopup="true" class="nav-link dropdown-toggle pb-mobile-dropdown nav-link--download" data-prebidclickid="3" data-toggle="dropdown" href="#" id="3" role="button">
+              Download
+            </a>
+
+<div aria-labelledby="3" class="dropdown-menu dropdown-menu--download">
+
+
+
+<div class="dropdown-section">
+<a class="dropdown-item dropdown-item--heading pb-menu-click" data-prebidclickid="" href="/download.html">Prebid.js</a>
+</div>
+
+
+<div class="dropdown-section">
+<a class="dropdown-item dropdown-item--heading pb-menu-click" data-prebidclickid="" href="/prebid-mobile/prebid-mobile-download.html">Prebid Mobile</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="" href="https://github.com/prebid/prebid-mobile-ios">iOS</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="" href="https://github.com/prebid/prebid-mobile-android">Android</a>
+</div>
+</div>
+</li>
+<li class="nav-item dropdown nav-item--resources">
+<a aria-expanded="false" aria-haspopup="true" class="nav-link dropdown-toggle pb-mobile-dropdown nav-link--resources" data-prebidclickid="4" data-toggle="dropdown" href="#" id="4" role="button">
+              Resources
+            </a>
+
+<div aria-labelledby="4" class="dropdown-menu dropdown-menu--resources">
+
+
+
+<div class="dropdown-section">
+<a class="dropdown-item dropdown-item--heading pb-menu-click" data-prebidclickid="" href="https://www.prebid.org">Prebid.org</a>
+</div>
+
+
+<div class="dropdown-section">
+<a class="dropdown-item dropdown-item--heading pb-menu-click" data-prebidclickid="" href="https://www.prebid.org/blog">Blog</a>
+</div>
+</div>
+</li>
+<li class="nav-item"><div class="c-search"></div></li>
+</ul>
+</div>
+</div>
+</nav>
+</header>
+
+<template id="pagefind-modal-template">
+<pagefind-modal reset-on-close="">
+<pagefind-modal-header>
+<pagefind-input placeholder="Search Prebid docs"></pagefind-input>
+</pagefind-modal-header>
+<pagefind-modal-body>
+<pagefind-filter-dropdown filter="section" label="Section" sort="count-desc"></pagefind-filter-dropdown>
+<pagefind-summary></pagefind-summary>
+<pagefind-results max-sub-results="3"></pagefind-results>
+</pagefind-modal-body>
+<pagefind-modal-footer>
+<pagefind-keyboard-hints></pagefind-keyboard-hints>
+</pagefind-modal-footer>
+</pagefind-modal>
+</template>
+<div class="container pb-docs-container">
+<div class="row">
+<div class="col-lg-3 sidebar" id="sidebar">
+<div>
+<button aria-controls="sidebarContent" aria-expanded="false" aria-label="Toggle Sidebar navigation" class="navbar-toggler d-lg-none" data-target="#sidebarContent" data-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse d-lg-block" id="sidebarContent">
+<div class="list-group">
+
+
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-0" data-toggle="collapse" href="#overview">
+<span class="menu-collapsed pb-sidebar-section pb-section-title">Overview</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="overview">
+
+
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#general">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">General</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="general">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/overview/intro-to-header-bidding.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Intro to Header Bidding</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/overview/intro.html">
+<span class="menu-collapsed pb-nav-item">Intro to Prebid</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/principles.html">
+<span class="menu-collapsed pb-nav-item">Project Principles</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/overview/statement-on-sustainability.html">
+<span class="menu-collapsed pb-nav-item">Statement on Sustainability</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/developers.html">
+<span class="menu-collapsed pb-nav-item">Developers</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/overview/glossary.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Glossary</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#codes-of-conduct">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Codes of Conduct</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="codes-of-conduct">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="https://prebid.org/code-of-conduct/">
+<span class="menu-collapsed pb-nav-item pb-first-item">Header Bidding</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/module-rules.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Module Rules</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#policies">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Policies</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="policies">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/policies/contribute.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Contributing</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/policies/ip-policy.html">
+<span class="menu-collapsed pb-nav-item">Prebid.org IP Policy</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/policies/privacy.html">
+<span class="menu-collapsed pb-nav-item">Privacy Policy</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/policies/antitrust.html">
+<span class="menu-collapsed pb-nav-item">Antitrust Policy</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/policies/cookies.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Cookies</span>
+</a>
+
+</div>
+
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-0 is-active" data-toggle="collapse" href="#prebidjs">
+<span class="menu-collapsed pb-sidebar-section pb-section-title">Prebid.js</span>
+</a>
+
+<div class="collapse sidebar-submenu is-active" id="prebidjs">
+
+
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#devquickstart">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">General</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="devquickstart">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid/prebidjs.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">What is Prebid.js</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/getting-started.html">
+<span class="menu-collapsed pb-nav-item">Getting Started for Developers</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid/prebidjs-flow-video.html">
+<span class="menu-collapsed pb-nav-item">Basic Impression Flow</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid/prebidjs-components-video.html">
+<span class="menu-collapsed pb-nav-item">Prebid.js Components</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/overview/analytics.html">
+<span class="menu-collapsed pb-nav-item">Analytics For Prebid</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/cmp-best-practices.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Consent Management Best Practices</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#pbjsexamples">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Examples</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="pbjsexamples">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/examples/basic-example.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Basic Example</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/examples/multi-format-example.html">
+<span class="menu-collapsed pb-nav-item">Multi-Format Ads</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/examples/native-ad-example.html">
+<span class="menu-collapsed pb-nav-item">Native Ads</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/examples/instream-banner-mix.html">
+<span class="menu-collapsed pb-nav-item">Instream Video and Banner Ads</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/examples/adunit-refresh.html">
+<span class="menu-collapsed pb-nav-item">Individual Ad Unit Refresh/Infinite Scroll</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/examples/no-adserver.html">
+<span class="menu-collapsed pb-nav-item">Running Prebid.js as an ad server</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/examples/no-adserver-safeframe.html">
+<span class="menu-collapsed pb-nav-item">Prebid as an ad server, cross-origin rendering</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/examples/s2s-only.html">
+<span class="menu-collapsed pb-nav-item">Server-side only bidding</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/examples/use-prebid-with-microsoft-ad-server.html">
+<span class="menu-collapsed pb-nav-item">Using Prebid.js with Microsoft Monetize Ad Server</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/examples/postbid.html">
+<span class="menu-collapsed pb-nav-item">Postbid Example</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/examples/custom-price-buckets.html">
+<span class="menu-collapsed pb-nav-item">Custom Price Granularity Buckets</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/examples/size-mapping.html">
+<span class="menu-collapsed pb-nav-item">Filter Sizes Dynamically with Labels</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/examples/meta-bid-filtering.html">
+<span class="menu-collapsed pb-nav-item">Meta Bid Filtering</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/examples/sync-tid.html">
+<span class="menu-collapsed pb-nav-item">Synchronize Transaction Ids With Another Library</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/examples/in-renderer-integration.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">In-renderer Integration</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1 is-active" data-toggle="collapse" href="#troubleshooting">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Troubleshooting</span>
+</a>
+
+<div class="collapse sidebar-submenu is-active" id="troubleshooting">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/faq.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Prebid.js FAQ</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/troubleshooting/troubleshooting-guide.html">
+<span class="menu-collapsed pb-nav-item">Troubleshooting Guide</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2 is-active" href="/dev-docs/common-issues.html">
+<span class="menu-collapsed pb-nav-item is-active">Common Issues</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/debugging/debugging.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Browser Extension for Debugging</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#reference">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Reference</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="reference">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/publisher-api-reference.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Publisher API Reference</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/internal-api-reference.html">
+<span class="menu-collapsed pb-nav-item">Internal API Reference</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/adunit-reference.html">
+<span class="menu-collapsed pb-nav-item">Ad Unit Reference</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/renderer.html">
+<span class="menu-collapsed pb-nav-item">Renderer</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/bidders.html">
+<span class="menu-collapsed pb-nav-item">Bidder Params</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/release-notes.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Prebid.js Release Notes</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#adapters">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Adding an Adapter</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="adapters">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/bidder-adaptor.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">How to Add a Bidder Adapter</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/integrate-with-the-prebid-analytics-api.html">
+<span class="menu-collapsed pb-nav-item">How to Add an Analytics Adapter</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/add-rtd-submodule.html">
+<span class="menu-collapsed pb-nav-item">How to Add A Real Time Data submodule</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/userId-module.html">
+<span class="menu-collapsed pb-nav-item">How to Add A User ID submodule</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/add-video-submodule.html">
+<span class="menu-collapsed pb-nav-item">How to Add a Prebid.js Video submodule</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/vendor-billing.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Vendor Billing in Prebid.js</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#pbjsmodules">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Prebid.js Modules</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="pbjsmodules">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/modules/">
+<span class="menu-collapsed pb-nav-item pb-first-item">Module Overview</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/modules/index.html#recommended-modules">
+<span class="menu-collapsed pb-nav-item">Recommended Modules</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/modules/index.html#general-modules">
+<span class="menu-collapsed pb-nav-item">General Modules</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/modules/index.html#vendor-specific-modules">
+<span class="menu-collapsed pb-nav-item">Vendor-Specific Modules</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/modules/index.html#user-id-modules">
+<span class="menu-collapsed pb-nav-item">User ID Modules</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/modules/index.html#loading-modules-separately">
+<span class="menu-collapsed pb-nav-item pb-last-item">Loading modules separately</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#external">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">External Interfaces</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="external">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/plugins/">
+<span class="menu-collapsed pb-nav-item pb-first-item">Plugins</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#features">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Features</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="features">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/features/adServerKvps.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Ad Server Key Values</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid/native-implementation.html">
+<span class="menu-collapsed pb-nav-item">Native Ads</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/show-multi-format-ads.html">
+<span class="menu-collapsed pb-nav-item">Multi-Format Ads</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/conditional-ad-units.html">
+<span class="menu-collapsed pb-nav-item">Conditional Ad Units</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/overview/what-is-post-bid.html">
+<span class="menu-collapsed pb-nav-item">Post-Bid</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/features/pbAdSlot.html">
+<span class="menu-collapsed pb-nav-item">Global Placement ID (GPID)</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/features/firstPartyData.html">
+<span class="menu-collapsed pb-nav-item">First Party Data</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/activity-controls.html">
+<span class="menu-collapsed pb-nav-item">Activity Controls</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/features/InterstitialAds.html">
+<span class="menu-collapsed pb-nav-item">Interstitial Ads</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/features/customDealRendering.html">
+<span class="menu-collapsed pb-nav-item">Custom Rendering for Deals</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/features/timeouts.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Timeouts</span>
+</a>
+
+</div>
+
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-0" data-toggle="collapse" href="#prebid-mobile">
+<span class="menu-collapsed pb-sidebar-section pb-section-title">Prebid Mobile</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="prebid-mobile">
+
+
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#general">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">General</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="general">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/prebid-mobile.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Overview</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/prebid-mobile-getting-started.html">
+<span class="menu-collapsed pb-nav-item">Getting Started With Prebid Mobile</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/updates-3.0/sdk-key-features.html">
+<span class="menu-collapsed pb-nav-item">Prebid Mobile 3.0</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/show-prebid-ads-on-amp-pages.html">
+<span class="menu-collapsed pb-nav-item">Prebid AMP</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/prebid-mobile-privacy-regulation.html">
+<span class="menu-collapsed pb-nav-item">Privacy Regulation</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/prebid-mobile-download.html">
+<span class="menu-collapsed pb-nav-item">Download</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/prebid-mobile-for-contributors.html">
+<span class="menu-collapsed pb-nav-item">For Contributors</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/faq/prebid-mobile-faq.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Prebid Mobile FAQ</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#ios">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">For iOS</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="ios">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/pbm-api/ios/code-integration-ios.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">SDK Integration</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/pbm-api/ios/pbm-targeting-ios.html">
+<span class="menu-collapsed pb-nav-item">Global Parameters</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/pbm-api/ios/ios-sdk-integration-gam-original-api.html">
+<span class="menu-collapsed pb-nav-item">GAM Bidding-Only Integration</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/modules/rendering/ios-sdk-integration-gam.html">
+<span class="menu-collapsed pb-nav-item">GAM Prebid-Rendered Integration</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/modules/rendering/ios-sdk-integration-admob.html">
+<span class="menu-collapsed pb-nav-item">AdMob</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/modules/rendering/ios-sdk-integration-max.html">
+<span class="menu-collapsed pb-nav-item">AppLovin MAX</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/modules/rendering/ios-sdk-integration-pb.html">
+<span class="menu-collapsed pb-nav-item">Custom Integration</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/modules/rendering/combined-ui-ux-policy.html">
+<span class="menu-collapsed pb-nav-item">Ad Experience Specification</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/modules/rendering/combined-ad-experience-controls.html">
+<span class="menu-collapsed pb-nav-item">Ad Experience Controls</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/pbm-api/ios/pbm-util-ios.html">
+<span class="menu-collapsed pb-nav-item">Prebid Utility Functions</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/pbm-api/ios/pbm-plugin-renderer.html">
+<span class="menu-collapsed pb-nav-item">Prebid Plugin Renderer</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/updates-3.0/ios/api-changes.html">
+<span class="menu-collapsed pb-nav-item">Prebid Mobile 3.0 API Changes</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile-ios/index.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">API Reference</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#android">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">For Android</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="android">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/pbm-api/android/code-integration-android.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">SDK Integration</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/pbm-api/android/pbm-targeting-android.html">
+<span class="menu-collapsed pb-nav-item">Global Parameters</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/pbm-api/android/android-sdk-integration-gam-original-api.html">
+<span class="menu-collapsed pb-nav-item">GAM Bidding-Only Integration</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/modules/rendering/android-sdk-integration-gam.html">
+<span class="menu-collapsed pb-nav-item">GAM Prebid-Rendered Integration</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/pbm-api/android/android-sdk-integration-nextgen-original-api.html">
+<span class="menu-collapsed pb-nav-item">Google Next-Gen SDK Bidding-Only Integration</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/modules/rendering/android-sdk-integration-nextgen.html">
+<span class="menu-collapsed pb-nav-item">Google Next-Gen SDK Prebid-Rendered Integration</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/modules/rendering/android-sdk-integration-admob.html">
+<span class="menu-collapsed pb-nav-item">AdMob</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/modules/rendering/android-sdk-integration-max.html">
+<span class="menu-collapsed pb-nav-item">AppLovin MAX</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/modules/rendering/android-sdk-integration-pb.html">
+<span class="menu-collapsed pb-nav-item">Custom Integration</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/modules/rendering/combined-ui-ux-policy.html">
+<span class="menu-collapsed pb-nav-item">Ad Experience Specification</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/modules/rendering/combined-ad-experience-controls.html">
+<span class="menu-collapsed pb-nav-item">Ad Experience Controls</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/pbm-api/android/pbm-util-android.html">
+<span class="menu-collapsed pb-nav-item">Prebid Utility Functions</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/pbm-api/android/pbm-plugin-renderer.html">
+<span class="menu-collapsed pb-nav-item">Prebid Plugin Renderer</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/updates-3.0/android/api-changes.html">
+<span class="menu-collapsed pb-nav-item">Prebid Mobile 3.0 API Changes</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile-android/index.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">API Reference</span>
+</a>
+
+</div>
+
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-0" data-toggle="collapse" href="#ad-ops">
+<span class="menu-collapsed pb-sidebar-section pb-section-title">Ad Ops</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="ad-ops">
+
+
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#adopsoverview">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">General</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="adopsoverview">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/before-you-start.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Ad Ops Overview</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#adopsess">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Ad Ops Essentials</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="adopsess">
+
+
+
+<span class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2">
+<span class="menu-collapsed pb-nav-item pb-first-item pb-nav-item--title">Planning</span>
+</span>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/adops-planning-guide.html">
+<span class="menu-collapsed pb-nav-item">Planning Guide</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/ad-server-integration.html">
+<span class="menu-collapsed pb-nav-item">Ad Server Integration</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/send-all-vs-top-price.html">
+<span class="menu-collapsed pb-nav-item">Send All Bids vs Top Price</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/line-item-creation.html">
+<span class="menu-collapsed pb-nav-item">Line Item Creation</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/price-granularity.html">
+<span class="menu-collapsed pb-nav-item">Price Granularity</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/creative-considerations.html">
+<span class="menu-collapsed pb-nav-item">Creative Considerations</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/mobile-adops.html">
+<span class="menu-collapsed pb-nav-item">Prebid Mobile AdOps</span>
+</a>
+
+
+<span class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2">
+<span class="menu-collapsed pb-nav-item pb-nav-item--title">Ad Ops Information</span>
+</span>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/key-values.html">
+<span class="menu-collapsed pb-nav-item">Key Values</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/overview/prebid-universal-creative.html">
+<span class="menu-collapsed pb-nav-item">Prebid Universal Creative</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/deals.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Deals in Prebid</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#adopssetup">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Ad Server Setup</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="adopssetup">
+
+
+
+<span class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2">
+<span class="menu-collapsed pb-nav-item pb-first-item pb-nav-item--title">Google Ad Manager</span>
+</span>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/gam-hbt-step-by-step.html">
+<span class="menu-collapsed pb-nav-item">Header Bidding Trafficking Setup</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/step-by-step.html">
+<span class="menu-collapsed pb-nav-item">Line Item Setup</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/gam-creative-banner-sbs.html">
+<span class="menu-collapsed pb-nav-item">Creative Setup: Banner/In-Renderer/AMP</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/gam-native.html">
+<span class="menu-collapsed pb-nav-item">Creative Setup: Native</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/setting-up-prebid-video-in-dfp.html">
+<span class="menu-collapsed pb-nav-item">Creative Setup: Video</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/mobile-rendering-gam-line-item-setup.html">
+<span class="menu-collapsed pb-nav-item">Mobile: Setting up GAM for Prebid-Rendered</span>
+</a>
+
+
+<span class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2">
+<span class="menu-collapsed pb-nav-item pb-nav-item--title">Freewheel</span>
+</span>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/setting-up-prebid-video-in-freewheel.html">
+<span class="menu-collapsed pb-nav-item">Setting up Long-Form Video</span>
+</a>
+
+
+<span class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2">
+<span class="menu-collapsed pb-nav-item pb-nav-item--title">Microsoft Monetize Publisher</span>
+</span>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/setting-up-prebid-with-the-appnexus-ad-server.html">
+<span class="menu-collapsed pb-nav-item">Setting up Prebid</span>
+</a>
+
+
+<span class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2">
+<span class="menu-collapsed pb-nav-item pb-nav-item--title">Smart Ad Server</span>
+</span>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/setting-up-prebidjs-with-Smart-Ad-Server.html">
+<span class="menu-collapsed pb-nav-item">Setting up Prebid</span>
+</a>
+
+
+<span class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2">
+<span class="menu-collapsed pb-nav-item pb-nav-item--title">AdMob</span>
+</span>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/mobile-rendering-admob-line-item-setup.html">
+<span class="menu-collapsed pb-nav-item">Mediation Group - AdMob</span>
+</a>
+
+
+<span class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2">
+<span class="menu-collapsed pb-nav-item pb-nav-item--title">AppLovin MAX</span>
+</span>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/mobile-rendering-max-line-item-setup.html">
+<span class="menu-collapsed pb-nav-item">Custom Network - MAX</span>
+</a>
+
+
+<span class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2">
+<span class="menu-collapsed pb-nav-item pb-nav-item--title">Other Ad Servers</span>
+</span>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/adops-general-sbs.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">General Ad Server Setup</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#optimization">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Optimization</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="optimization">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/overview/optimal-header-bidding-setup.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Analyze Header Bidding Setup</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/overview/how-many-bidders-for-header-bidding.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Optimize Header Bidding Setup</span>
+</a>
+
+</div>
+
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-0" data-toggle="collapse" href="#prebid-video">
+<span class="menu-collapsed pb-sidebar-section pb-section-title">Prebid Video</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="prebid-video">
+
+
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#vidoverview">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">General</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="vidoverview">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-video/video-overview.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Prebid.js for Video Overview</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-video/video-getting-started.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Getting Started with Video for Prebid.js</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#pbjsVideoModule">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Prebid.js Video Module</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="pbjsVideoModule">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-video/video-module.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Prebid Video Module</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-video/video-integrating-solo.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Integrating Prebid.js with video on your own</span>
+</a>
+
+</div>
+
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-0" data-toggle="collapse" href="#prebid-server">
+<span class="menu-collapsed pb-sidebar-section pb-section-title">Prebid Server</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="prebid-server">
+
+
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#serveroverview">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">General</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="serveroverview">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/overview/prebid-server-overview.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Overview</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/use-cases/pbs-pbjs.html">
+<span class="menu-collapsed pb-nav-item">PBS+Prebid.js</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/use-cases/pbs-sdk.html">
+<span class="menu-collapsed pb-nav-item">PBS+SDK</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/use-cases/pbs-amp.html">
+<span class="menu-collapsed pb-nav-item">PBS+AMP</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/use-cases/pbs-lfv.html">
+<span class="menu-collapsed pb-nav-item">PBS+Long-Form Video</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/use-cases/pbs-dooh.html">
+<span class="menu-collapsed pb-nav-item">PBS+Digital Out Of Home</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/hosting/pbs-hosting.html">
+<span class="menu-collapsed pb-nav-item">Hosting Your Own PBS</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/pbs-bidders.html">
+<span class="menu-collapsed pb-nav-item">Bid Adapter List</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/faq/prebid-server-faq.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Prebid Server FAQ</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#pbsversions">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Versions</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="pbsversions">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/versions/pbs-versions-overview.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Overview</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/versions/pbs-versions-go.html">
+<span class="menu-collapsed pb-nav-item">Go</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/versions/pbs-versions-java.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Java</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#serverfeatures">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Product Features</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="serverfeatures">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/features/pbs-feature-idx.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Feature Summary</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/features/pbs-native.html">
+<span class="menu-collapsed pb-nav-item">Native</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/features/pbs-audio.html">
+<span class="menu-collapsed pb-nav-item">Audio</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/features/pbs-caching.html">
+<span class="menu-collapsed pb-nav-item">Caching</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/features/pbs-currency.html">
+<span class="menu-collapsed pb-nav-item">Currency Conversion</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/features/pbs-floors.html">
+<span class="menu-collapsed pb-nav-item">Floors</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/features/pbs-privacy.html">
+<span class="menu-collapsed pb-nav-item">Privacy Support (GDPR, CCPA, etc)</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/features/pbs-interstitials.html">
+<span class="menu-collapsed pb-nav-item">Interstitials</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/features/pbs-storedreqs.html">
+<span class="menu-collapsed pb-nav-item">Stored Requests</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/features/pbs-deals.html">
+<span class="menu-collapsed pb-nav-item">Deals</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/features/pbs-fpd.html">
+<span class="menu-collapsed pb-nav-item">First Party Data</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/pbs-modules/">
+<span class="menu-collapsed pb-nav-item">Modules</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/features/pbs-pbc-storage.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Prebid Cache Storage</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#serverdevelopers">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Developers</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="serverdevelopers">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/developers/pbs-cookie-sync.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Cookie Sync</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/developers/add-new-bidder-go.html">
+<span class="menu-collapsed pb-nav-item">Building a Bid Adapter</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/developers/pbs-build-an-analytics-adapter.html">
+<span class="menu-collapsed pb-nav-item">Building an Analytics Adapter</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/developers/add-a-module.html">
+<span class="menu-collapsed pb-nav-item">Building a Module</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/developers/add-a-privacy-module.html">
+<span class="menu-collapsed pb-nav-item">Building a Privacy Module</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/developers/code-reviews.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Code Reviews</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#pbsendpoints">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Endpoints</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="pbsendpoints">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/endpoints/pbs-endpoint-overview.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Overview</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/endpoints/info/pbs-endpoint-info.html">
+<span class="menu-collapsed pb-nav-item">/info</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/endpoints/pbs-endpoint-cookieSync.html">
+<span class="menu-collapsed pb-nav-item">/cookie_sync</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/endpoints/openrtb2/pbs-endpoint-auction.html">
+<span class="menu-collapsed pb-nav-item">/openrtb2/auction</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/endpoints/openrtb2/pbs-endpoint-amp.html">
+<span class="menu-collapsed pb-nav-item">/openrtb2/amp</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/endpoints/openrtb2/pbs-endpoint-video.html">
+<span class="menu-collapsed pb-nav-item">/openrtb2/video</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/endpoints/pbs-endpoint-setuid.html">
+<span class="menu-collapsed pb-nav-item">/setuid</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/endpoints/pbs-endpoint-getuids.html">
+<span class="menu-collapsed pb-nav-item">/getuids</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/endpoints/pbs-endpoint-status.html">
+<span class="menu-collapsed pb-nav-item">/status</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/endpoints/pbs-endpoint-version.html">
+<span class="menu-collapsed pb-nav-item">/version</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/endpoints/pbs-endpoint-event.html">
+<span class="menu-collapsed pb-nav-item">Event Endpoints</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/endpoints/pbs-endpoint-admin.html">
+<span class="menu-collapsed pb-nav-item">Admin Endpoints</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/endpoints/pbs-endpoints-pbc.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Prebid Cache Endpoints</span>
+</a>
+
+</div>
+
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-0" data-toggle="collapse" href="#formats">
+<span class="menu-collapsed pb-sidebar-section pb-section-title">Formats</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="formats">
+
+
+
+
+
+
+
+<a class="list-group-item list-group-item-action list-group-item--level-1" href="/formats/formats.html">
+<span class="menu-collapsed pb-nav-item">Overview</span>
+</a>
+
+
+
+<a class="list-group-item list-group-item-action list-group-item--level-1" href="/formats/display.html">
+<span class="menu-collapsed pb-nav-item">Display</span>
+</a>
+
+
+
+<a class="list-group-item list-group-item-action list-group-item--level-1" href="/formats/video.html">
+<span class="menu-collapsed pb-nav-item">Video</span>
+</a>
+
+
+
+<a class="list-group-item list-group-item-action list-group-item--level-1" href="/formats/ctv.html">
+<span class="menu-collapsed pb-nav-item">Connected TV</span>
+</a>
+
+
+
+<a class="list-group-item list-group-item-action list-group-item--level-1" href="/prebid/native-implementation.html">
+<span class="menu-collapsed pb-nav-item">Native</span>
+</a>
+
+
+
+<a class="list-group-item list-group-item-action list-group-item--level-1" href="/formats/amp.html">
+<span class="menu-collapsed pb-nav-item">AMP</span>
+</a>
+
+
+
+<a class="list-group-item list-group-item-action list-group-item--level-1" href="/dev-docs/show-multi-format-ads.html">
+<span class="menu-collapsed pb-nav-item">Multi-Format</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-0" data-toggle="collapse" href="#support">
+<span class="menu-collapsed pb-sidebar-section pb-section-title">Support</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="support">
+
+
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#supportoverview">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Overview</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="supportoverview">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/support/">
+<span class="menu-collapsed pb-nav-item pb-first-item">Help</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/troubleshooting/troubleshooting.html">
+<span class="menu-collapsed pb-nav-item">Troubleshooting</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/faq/faq.html">
+<span class="menu-collapsed pb-nav-item">FAQs</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/release-notes.html">
+<span class="menu-collapsed pb-nav-item">Release Notes</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="https://prebid.org/blog/">
+<span class="menu-collapsed pb-nav-item pb-last-item">Blog</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#privacy">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Privacy Resources</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="privacy">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/support/privacy-resources.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Prebid Privacy Overview</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/features/mspa-usnat.html">
+<span class="menu-collapsed pb-nav-item">Prebid US Compliance</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/features/ac-quebec.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Prebid and Quebec Privacy Support</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#sustainability">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Sustainability Resources</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="sustainability">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/support/sustainability-portal.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Sustainability Portal</span>
+</a>
+
+</div>
+
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-0" data-toggle="collapse" href="#tools">
+<span class="menu-collapsed pb-sidebar-section pb-section-title">Tools</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="tools">
+
+
+
+
+
+
+
+<a class="list-group-item list-group-item-action list-group-item--level-1" href="/tools/line-item-manager.html">
+<span class="menu-collapsed pb-nav-item">Line Item Manager</span>
+</a>
+
+
+
+<a class="list-group-item list-group-item-action list-group-item--level-1" href="/tools/professor-prebid.html">
+<span class="menu-collapsed pb-nav-item">Professor Prebid</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-0" data-toggle="collapse" href="#prebid-identity">
+<span class="menu-collapsed pb-sidebar-section pb-section-title">Prebid Identity</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="prebid-identity">
+
+
+
+
+
+
+
+<a class="list-group-item list-group-item-action list-group-item--level-1" href="/identity/prebid-identity.html">
+<span class="menu-collapsed pb-nav-item">Identity Overview</span>
+</a>
+
+
+
+<a class="list-group-item list-group-item-action list-group-item--level-1" href="/identity/sharedid.html">
+<span class="menu-collapsed pb-nav-item">SharedID</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-0" data-toggle="collapse" href="#prebid-agents">
+<span class="menu-collapsed pb-sidebar-section pb-section-title">Prebid Agents</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="prebid-agents">
+
+
+
+
+
+
+
+<a class="list-group-item list-group-item-action list-group-item--level-1" href="/agents/salesagent.html">
+<span class="menu-collapsed pb-nav-item">Salesagent</span>
+</a>
+
+</div>
+
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-9">
+<div class="pb-content" data-pagefind-body="" data-pagefind-filter="section:Prebid.js" markdown="1"><p class="small text-right" data-pagefind-ignore=""><a href="/dev-docs/common-issues.md" type="text/markdown">View as Markdown</a></p>
+<h1 id="common-issues-with-prebidjs">Common Issues with Prebid.js</h1>
+<p class="no_toc">This page lists some common issues publishers run into when setting up Prebid.</p>
+<ul id="markdown-toc">
+<li><a href="#common-issues-with-prebidjs" id="markdown-toc-common-issues-with-prebidjs">Common Issues with Prebid.js</a> <ul>
+<li><a href="#price-granularity-mismatch" id="markdown-toc-price-granularity-mismatch">Price Granularity Mismatch</a></li>
+<li><a href="#non-prebid-line-items-are-at-higher-priority" id="markdown-toc-non-prebid-line-items-are-at-higher-priority">Non-Prebid line items are at higher priority</a></li>
+<li><a href="#bids-are-coming-back-but-ads-dont-show-up" id="markdown-toc-bids-are-coming-back-but-ads-dont-show-up">Bids are coming back, but ads don’t show up</a></li>
+<li><a href="#related-reading" id="markdown-toc-related-reading">Related Reading</a></li>
+</ul>
+</li>
+</ul>
+<h2 id="price-granularity-mismatch">Price Granularity Mismatch</h2>
+<p>For example, if your site’s price granularity setup is at $0.10 increment, but the line items are expecting $0.50 increments, bid prices such as $0.71 or $0.99 would not match any line items.</p>
+<h2 id="non-prebid-line-items-are-at-higher-priority">Non-Prebid line items are at higher priority</h2>
+<p>If you have sponsorship line items running, even with lower bid prices, the Prebid line items won’t win. To find out whether you have higher-priority line items running, use your ad servers’ debugging tools, such as the <a href="https://support.google.com/dfp_sb/answer/2462712?hl=en&amp;visit_id=1-636195762630970892-522080225&amp;rd=1">Google Publisher Console</a>.</p>
+<h2 id="bids-are-coming-back-but-ads-dont-show-up">Bids are coming back, but ads don’t show up</h2>
+<p>Check the bid prices. If they are low and are getting reduced to $0 due to price granularity settings, your ad server may choose not to serve them (or you may not have line items targeting $0 bids in your ad server).  For example, if you set a $0.50 price granularity and get a bid price of $0.40, the actual price key-value that your ad server will see is $0.00.</p>
+<h2 id="related-reading">Related Reading</h2>
+<ul>
+<li><a href="/dev-docs/faq.html">Prebid.js FAQ</a></li>
+<li><a href="/troubleshooting/troubleshooting-guide.html">Prebid Tips for Troubleshooting</a></li>
+<li><a href="/adops/price-granularity.html">Price Granularity</a></li>
+</ul>
+</div>
+</div>
+</div>
+
+</div>
+<footer class="pb-footer">
+<div class="container">
+<div class="row">
+<div class="col-sm-8">
+<p>All demos, instructions, documentation and code included on the Prebid.org website are released under the <a href="http://www.apache.org/licenses/LICENSE-2.0" target="_blank">Apache License</a>.</p>
+</div>
+<div class="col-sm-3 offset-sm-1">
+<p>Copyright© 2026 Prebid.org | <a href="https://prebid.org/privacy-policy/">Privacy Policy</a></p>
+</div>
+</div>
+</div>
+<div id="prebid-google-analytics-consent" style="display: none;"></div>
+</footer>
+
+
+
+</body>
+</html>

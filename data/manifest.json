@@ -1,0 +1,112 @@
+[
+  {
+    "file_name": "gam_vast_error_codes.html",
+    "title": "Understand VAST error codes",
+    "url": "https://support.google.com/admanager/answer/4442429?hl=en",
+    "doc_type": "html",
+    "publisher": "Google Ad Manager Help",
+    "license_note": "(c) Google. Personal learning use only; not redistributed.",
+    "download_url": null,
+    "manual": false
+  },
+  {
+    "file_name": "ima_html5_aderror.html",
+    "title": "IMA SDK for HTML5: AdError reference",
+    "url": "https://developers.google.com/interactive-media-ads/docs/sdks/html5/client-side/reference/namespace/google.ima.AdError",
+    "doc_type": "html",
+    "publisher": "Google for Developers",
+    "license_note": "CC BY 4.0",
+    "download_url": null,
+    "manual": false
+  },
+  {
+    "file_name": "gam_report_vast_errors.html",
+    "title": "Report on VAST errors",
+    "url": "https://support.google.com/admanager/answer/9023950?hl=en",
+    "doc_type": "html",
+    "publisher": "Google Ad Manager Help",
+    "license_note": "(c) Google. Personal learning use only; not redistributed.",
+    "download_url": null,
+    "manual": false
+  },
+  {
+    "file_name": "gam_troubleshoot_line_item_delivery.html",
+    "title": "Troubleshoot Ad Manager line item delivery",
+    "url": "https://support.google.com/admanager/answer/7066157?hl=en",
+    "doc_type": "html",
+    "publisher": "Google Ad Manager Help",
+    "license_note": "(c) Google. Personal learning use only; not redistributed.",
+    "download_url": null,
+    "manual": false
+  },
+  {
+    "file_name": "gam_inspect_instream_delivery.html",
+    "title": "Inspect in-stream video and audio ad delivery",
+    "url": "https://support.google.com/admanager/answer/7122776?hl=en",
+    "doc_type": "html",
+    "publisher": "Google Ad Manager Help",
+    "license_note": "(c) Google. Personal learning use only; not redistributed.",
+    "download_url": null,
+    "manual": false
+  },
+  {
+    "file_name": "gam_troubleshoot_unfilled_impressions.html",
+    "title": "Troubleshoot unfilled impressions in Ad Manager",
+    "url": "https://support.google.com/admanager/answer/1739296?hl=en",
+    "doc_type": "html",
+    "publisher": "Google Ad Manager Help",
+    "license_note": "(c) Google. Personal learning use only; not redistributed.",
+    "download_url": null,
+    "manual": false
+  },
+  {
+    "file_name": "prebid_common_issues.html",
+    "title": "Common Issues with Prebid.js",
+    "url": "https://docs.prebid.org/dev-docs/common-issues.html",
+    "doc_type": "html",
+    "publisher": "Prebid.org",
+    "license_note": "Apache 2.0",
+    "download_url": null,
+    "manual": false
+  },
+  {
+    "file_name": "prebid_troubleshooting_guide.html",
+    "title": "Prebid.js Troubleshooting Guide",
+    "url": "https://docs.prebid.org/troubleshooting/troubleshooting-guide.html",
+    "doc_type": "html",
+    "publisher": "Prebid.org",
+    "license_note": "Apache 2.0",
+    "download_url": null,
+    "manual": false
+  },
+  {
+    "file_name": "brightcove_ads_troubleshooting_checklist.html",
+    "title": "Advertising troubleshooting checklist",
+    "url": "https://player.support.brightcove.com/troubleshooting/advertising-troubleshooting-checklist.html",
+    "doc_type": "html",
+    "publisher": "Brightcove Player Support",
+    "license_note": "(c) Brightcove. Personal learning use only; not redistributed.",
+    "download_url": null,
+    "manual": false
+  },
+  {
+    "file_name": "iab_vast_ctv_addendum_2024.md",
+    "title": "VAST CTV Addendum 2024",
+    "url": "https://github.com/InteractiveAdvertisingBureau/VAST/blob/master/VAST%20CTV%20Addendum%202024.md",
+    "doc_type": "txt",
+    "publisher": "IAB Tech Lab",
+    "license_note": "See licence section inside the document.",
+    "download_url": "https://raw.githubusercontent.com/InteractiveAdvertisingBureau/VAST/master/VAST%20CTV%20Addendum%202024.md",
+    "manual": false
+  },
+  {
+    "file_name": "iab_vast_4.2.pdf",
+    "title": "VAST 4.2 specification",
+    "url": "https://iabtechlab.com/specifications-guidelines/vast/",
+    "doc_type": "pdf",
+    "publisher": "IAB Tech Lab",
+    "license_note": "CC BY-NC-ND 4.0 per the document; non-commercial use, no redistribution.",
+    "download_url": null,
+    "manual": true
+  }
+]

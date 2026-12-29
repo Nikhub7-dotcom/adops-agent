@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Advertising Troubleshooting Checklist</title>
+
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="In this topic, you will learn about common issues associated with advertising in Brightcove Player and how to resolve these issues." name="description"/>
+
+<link href="/assets/s-site-assets-stylesheets/fonts/poppins.css" rel="stylesheet"/>
+<link href="/assets/s-site-assets-stylesheets/fonts/articulat-site.css" rel="stylesheet"/>
+<link href="/assets/s-site-assets-stylesheets/fonts/source-code-pro.css" rel="stylesheet"/>
+
+
+<link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" referrerpolicy="no-referrer" rel="stylesheet"/>
+
+<link href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.2/styles/atom-one-dark.min.css" rel="stylesheet"/>
+<link href="/assets/s-site-assets-template-stylesheets/plugins/simplelightbox/simple-lightbox.min.css" rel="stylesheet"/>
+
+<link href="/assets/s-site-assets-template-stylesheets/css/theme.css" id="theme-style" rel="stylesheet"/>
+<link href="/assets/s-site-assets-stylesheets/prism.css" rel="stylesheet"/>
+<link href="/assets/s-site-assets-template-stylesheets/custom-css/styles.css" rel="stylesheet"/>
+
+</head>
+<body class="docs-page">
+<div id="consent_blackbar"></div>
+<div id="teconsent"></div>
+<header class="header fixed-top">
+<div class="branding docs-branding">
+<div class="container-fluid position-relative py-2">
+<div class="docs-logo-wrapper">
+<button class="docs-sidebar-toggler" id="docs-sidebar-toggler" type="button">
+<span></span>
+<span></span>
+<span></span>
+</button>
+<div class="site-logo"><a class="navbar-brand" href="https://support.brightcove.com/" style="margin-left: 15px;">
+<img alt="logo" class="logo-icon me-2" src="/assets/s-site-assets-template-stylesheets/images/bc_logo_black_1@1x.png" style="margin-bottom: 9px;"/>
+
+</a></div>
+</div>
+<div class="docs-top-utilities d-flex justify-content-end align-items-center">
+
+<div class="top-search-box d-none d-lg-flex" id="nav-search-box" style="margin-right: 10px ;"></div>
+<select class="form-select select-focus" id="site_select" style="width:
+          20%; margin-right: 10px;" translate="no">
+<option value="">Other Brightcove Docs</option>
+<option translate="no" value="https://support.brightcove.com">Documentation Home</option>
+<option translate="no" value="https://support.brightcove.com/">-- VIDEO CLOUD --</option>
+<option translate="no" value="https://studio.support.brightcove.com">    Video Cloud Studio</option>
+<option translate="no" value="https://mstudio.support.brightcove.com">    Marketing Studio</option>
+<option translate="no" value="https://player.support.brightcove.com">    Brightcove Player Development</option>
+<option translate="no" value="https://apis.support.brightcove.com">    Video Cloud Platform APIs</option>
+<option translate="no" value="https://sdks.support.brightcove.com">    Video Cloud Device SDKs</option>
+<option translate="no" value="https://integrations.support.brightcove.com">    Integrations and CMS Connectors</option>
+<option translate="no" value="https://general.support.brightcove.com">    Video Cloud General Information</option>
+<option translate="no" value="https://support.brightcove.com/">-- VIDEO ESSENTIALS --</option>
+<option translate="no" value="https://audience-insights.support.brightcove.com">    Brightcove Audience Insights</option>
+<option translate="no" value="https://beacon-help.support.brightcove.com">    Brightcove Beacon Studio</option>
+<option translate="no" value="https://beacon.support.brightcove.com">    Brightcove Beacon Classic</option>
+<option translate="no" value="https://corptv.support.brightcove.com">    CorpTV</option>
+<option translate="no" value="https://live.support.brightcove.com">    Brightcove Live</option>
+<option translate="no" value="https://zencoder.support.brightcove.com">    Zencoder</option>
+<option translate="no" value="https://support.brightcove.com/">-- VIDEO CLOUD ADD-ONS --</option>
+<option translate="no" value="https://gallery.support.brightcove.com">    Brightcove Gallery</option>
+<option translate="no" value="https://studio.support.brightcove.com/social/index.html">    Brightcove Social</option>
+<option translate="no" value="https://ssai.support.brightcove.com">    Brightcove SSAI</option>
+</select>
+<select class="form-select select-focus" id="language_select" onchange="doGTranslate(this);" style="width: 10%;" translate="no">
+
+<option translate="No" value="en|en">English</option>
+<option translate="No" value="en|zh-TW">繁體中文</option>
+<option translate="No" value="en|fr">Français</option>
+<option translate="No" value="en|de">Deutsch</option>
+<option translate="No" value="en|ja">日本語</option>
+<option translate="No" value="en|ko">한국어</option>
+<option translate="No" value="en|es">Español</option>
+</select>
+</div>
+</div>
+</div>
+</header>
+<div class="docs-wrapper">
+<div class="docs-sidebar" id="docs-sidebar" style="padding-right: 15px;">
+<div class="top-search-box d-lg-none p-3" id="nav-search-box"></div>
+<div class="row">
+<div id="side_nav" style="margin-left: 1em; display: inline-block; border-right: 1px solid #e5e5e6; padding-right: 1em;">
+<nav aria-label="Main" class="docs-nav sidenav">
+<ul class="site-nav" style="list-style-type: none;">
+<li class="nav-item section-title"><a class="nav-link" href="/index.html">Home</a></li>
+<li class="nav-item section-title"><a class="nav-link" href="/getting-started/index.html"><span class="theme-icon-holder me-2">
+<i class="fa-solid fa-plus"></i></span> Getting Started</a>
+<ul class="section-items list-unstyled nav flex-column pb-3" role="list" style="display:none;">
+<li class="nav-item"><a class="nav-link" href="/training/developer-basics-videos.html">Developer Basics Videos</a></li>
+<li class="nav-item"><a class="nav-link" href="/getting-started/what-brightcove-player.html">What is the Brightcove Player?</a></li>
+<li class="nav-item"><a class="nav-link" href="/getting-started/overview-brightcove-player.html">Overview: Brightcove Player</a></li>
+<li class="nav-item"><a class="nav-link" href="/getting-started/learning-guide-video-advertising.html">Learning Guide: Video Advertising</a></li>
+<li class="nav-item"><a class="nav-link" href="/getting-started/overview-brightcove-player-plugins.html">Overview: Brightcove Player Plugins</a></li>
+<li class="nav-item"><a class="nav-link" href="/training/player-development-training-videos.html">Player Development Training Videos</a></li>
+<li class="nav-item"><a class="nav-link" href="/getting-started/step-step-brightcove-player.html">Step-by-Step: Brightcove Player</a></li>
+<li class="nav-item"><a class="nav-link" href="/getting-started/step-step-player-customization.html">Step-by-Step: Player Customization</a></li>
+<li class="nav-item"><a class="nav-link" href="/training/training-demand-developing-brightcove-player.html">Training: Developing with the Brightcove Player</a></li>
+<li class="nav-item"><a class="nav-link" href="/getting-started/learning-guide-using-rest-apis.html">Learning Guide: Using the REST APIs</a></li>
+</ul>
+</li>
+<li class="nav-item section-title"><a class="nav-link" href="/basics/index.html"><span class="theme-icon-holder me-2">
+<i class="fa-solid fa-plus"></i></span> Learn the Basics</a>
+<ul class="section-items list-unstyled nav flex-column pb-3" role="list" style="display:none;">
+<li class="nav-item"><a class="nav-link" href="/basics/developer-basics-advanced-player-code.html">Advanced Player Code</a></li>
+<li class="nav-item"><a class="nav-link" href="/basics/developer-basics-autoplaying-video.html">Autoplaying a Video</a></li>
+<li class="nav-item"><a class="nav-link" href="/basics/developer-basics-custom-plugin-converting-code.html">Custom Plugin - Converting Code</a></li>
+<li class="nav-item"><a class="nav-link" href="/basics/developer-basics-custom-plugin-passing-data.html">Custom Plugin - Passing Data</a></li>
+<li class="nav-item"><a class="nav-link" href="/basics/developer-basics-custom-plugin-using-studio.html">Custom Plugin - Using Studio</a></li>
+<li class="nav-item"><a class="nav-link" href="/basics/developer-basics-custom-plugin-why-and-how.html">Custom Plugin - Why and How</a></li>
+<li class="nav-item"><a class="nav-link" href="/training/developer-basics-videos.html">Developer Basics Videos</a></li>
+<li class="nav-item"><a class="nav-link" href="/basics/developer-basics-generating-player-code.html">Generating Player Code</a></li>
+<li class="nav-item"><a class="nav-link" href="/basics/developer-basics-preparing-write-code.html">Preparing to Write Code</a></li>
+</ul>
+</li>
+<li class="nav-item section-title"><a class="nav-link" href="/advertising/index.html"><span class="theme-icon-holder me-2">
+<i class="fa-solid fa-plus"></i></span> Advertising</a>
+<ul class="section-items list-unstyled nav flex-column pb-3" role="list" style="display:none;">
+<li class="nav-item"><a class="nav-link" href="/advertising/brightcove-player-outstream.html">Brightcove Outstream Player</a></li>
+<li class="nav-item"><a class="nav-link" href="/advertising/ad-events-and-ad-objects.html">Ad Events and Ad Objects</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/ad-only-plugin.html">Ad Only Plugin</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/advertising-freewheel-plugin.html">Advertising with the FreeWheel Plugin</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/advertising-ima3-plugin.html">Advertising with the IMA3 Plugin</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/implementing-server-side-ads-brightcove-player.html">Advertising with Server-Side Ads (SSAI)</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/open-measurement-with-ssai.html">Advertising with SSAI and Open Measurement</a></li>
+<li class="nav-item"><a class="nav-link" href="/advertising/bc-ad-monetization.html">Brightcove Ad Monetization</a></li>
+<li class="nav-item"><a class="nav-link" href="/advertising/checking-for-ad-blockers.html">Checking for Ad Blockers</a></li>
+<li class="nav-item"><a class="nav-link" href="/advertising/client-side-preroll-with-live-ssai.html">Client-Side Pre-roll Ads with Live SSAI</a></li>
+<li class="nav-item"><a class="nav-link" href="/advertising/displaying-ads-using-ad-cue-points.html">Displaying Ads Using Ad Cue Points</a></li>
+<li class="nav-item"><a class="nav-link" href="/advertising/flash-no-longer-valid-ima.html">Flash No Longer Valid with IMA</a></li>
+<li class="nav-item"><a class="nav-link" href="/advertising/guide-ad-partner-integration.html">Guide: Ad Partner Integration</a></li>
+<li class="nav-item"><a class="nav-link" href="/advertising/guide-contrib-ads-migration.html">Guide: contrib-ads Migration</a></li>
+<li class="nav-item"><a class="nav-link" href="/advertising/jump-start-header-bidding-ad.html">Jump Start: Header Bidding Ad</a></li>
+<li class="nav-item"><a class="nav-link" href="/advertising/jump-start-pre-roll-ad.html">Jump Start: Pre-roll Ad</a></li>
+<li class="nav-item"><a class="nav-link" href="/advertising/known-issues-server-side-ad-insertion-ssai.html">Known Issues: Server-Side Ad Insertion (SSAI)</a></li>
+<li class="nav-item"><a class="nav-link" href="/getting-started/learning-guide-video-advertising.html">Learning Guide: Video Advertising</a></li>
+<li class="nav-item"><a class="nav-link" href="/advertising/step-step-implementing-advertising.html">Step-by-Step: Implementing Advertising</a></li>
+<li class="nav-item"><a class="nav-link" href="/advertising/testing-pre-release-advertising-plugins.html">Testing Pre-Release Advertising Plugins</a></li>
+<li class="nav-item"><a class="nav-link" href="/advertising/using-dfp-premium-brightcove-player.html">Using GAM Premium with Brightcove Player</a></li>
+<li class="nav-item"><a class="nav-link" href="/advertising/using-player-enhancements-live-ssai-brightcove-player.html">Using Player Enhancements for Live SSAI</a></li>
+<li class="nav-item"><a class="nav-link" href="/advertising/video-cloud-ssai-ad-tag-validation.html">Video Cloud SSAI Ad Tag Validation</a></li>
+</ul>
+</li>
+<li class="nav-item section-title"><a class="nav-link" href="/analytics/index.html"><span class="theme-icon-holder me-2">
+<i class="fa-solid fa-plus"></i></span> Analytics</a>
+<ul class="section-items list-unstyled nav flex-column pb-3" role="list" style="display:none;">
+<li class="nav-item"><a class="nav-link" href="/analytics/identify-and-delete-low-performing-videos.html">Identify and Delete Low Performing Videos</a></li>
+</ul>
+</li>
+<li class="nav-item section-title"><a class="nav-link" href="/amp/index.html"><span class="theme-icon-holder me-2">
+<i class="fa-solid fa-plus"></i></span> AMP</a>
+<ul class="section-items list-unstyled nav flex-column pb-3" role="list" style="display:none;">
+<li class="nav-item"><a class="nav-link" href="/amp/amp-using-video-cloud-video.html">AMP Using a Video Cloud Video</a></li>
+<li class="nav-item"><a class="nav-link" href="/amp/amp-using-external-video.html">AMP Using an External Video</a></li>
+<li class="nav-item"><a class="nav-link" href="/amp/amp-and-advertising.html">AMP and Advertising</a></li>
+</ul>
+</li>
+<li class="nav-item section-title"><a class="nav-link" href="/code-samples/index.html"><span class="theme-icon-holder me-2">
+<i class="fa-solid fa-plus"></i></span> Code Samples</a>
+<ul class="section-items list-unstyled nav flex-column pb-3" role="list" style="display:none;">
+<li class="nav-item"><a class="nav-link" href="/code-samples/index-thumb.html">Code Samples by Group</a></li>
+<li class="nav-item"><a class="nav-link" href="/code-samples/index.html">Code Sample Index</a></li>
+</ul>
+</li>
+<li class="nav-item section-title"><a class="nav-link" href="/coding-topics/index.html"><span class="theme-icon-holder me-2">
+<i class="fa-solid fa-plus"></i></span> Coding Topics</a>
+<ul class="section-items list-unstyled nav flex-column pb-3" role="list" style="display:none;">
+<li class="nav-item subsection-title">
+<a class="nav-link" href="/coding-topics/general/index.html">
+<span class="theme-icon-holder me-2"><i class="fa-solid fa-minus"></i></span> General</a>
+<ul class="section-items list-unstyled nav flex-column pb-3" role="list" style="display:none;">
+<li class="nav-item"><a class="nav-link" href="/coding-topics/general/concepts-cors.html">Understanding CORS</a></li>
+<li class="nav-item"><a class="nav-link" href="/coding-topics/general/concepts-introducing-json.html">Introducing JSON</a></li>
+<li class="nav-item"><a class="nav-link" href="/coding-topics/general/concepts-javascript-debugging-basics.html">JavaScript Debugging Basics</a></li>
+<li class="nav-item"><a class="nav-link" href="/coding-topics/general/concepts-javascript-module-design-pattern.html">The JavaScript Module Design Pattern</a></li>
+<li class="nav-item"><a class="nav-link" href="/coding-topics/general/concepts-set-curl.html">Setting up cURL</a></li>
+<li class="nav-item"><a class="nav-link" href="/coding-topics/general/concepts-using-javascript-promises.html">Using JavaScript Promises</a></li>
+<li class="nav-item"><a class="nav-link" href="/coding-topics/general/create-json-web-token.html">Creating a JSON Web Token (JWT)</a></li>
+<li class="nav-item"><a class="nav-link" href="/coding-topics/general/debugging-mobile-devices.html">Debugging on Mobile Devices</a></li>
+<li class="nav-item"><a class="nav-link" href="/coding-topics/general/using-mtr-to-look-at-network-traffic.html">Using MTR (my traceroute)</a></li>
+<li class="nav-item"><a class="nav-link" href="/coding-topics/general/using-wireshark-track-network-traffic-debugging.html">Using Wireshark to Track Network Traffic</a></li>
+</ul>
+</li>
+<li class="nav-item"><a class="nav-link" href="/publish/brightcove-player-loader.html">Brightcove Player Loader</a></li>
+<li class="nav-item"><a class="nav-link" href="/references/catalog-search-architecture.html">Catalog Search Upgrade</a></li>
+<li class="nav-item"><a class="nav-link" href="/code-samples/brightcove-player-sample-trigger-rewind-custom-event.html">Custom Event</a></li>
+<li class="nav-item"><a class="nav-link" href="/coding-topics/programmatically-localizing-brightcove-player.html">Localizing Brightcove Player</a></li>
+<li class="nav-item"><a class="nav-link" href="/coding-topics/localizing-plugins.html">Localizing Plugins</a></li>
+<li class="nav-item"><a class="nav-link" href="/coding-topics/player-events.html">Player Events</a></li>
+<li class="nav-item"><a class="nav-link" href="/coding-topics/overview-components.html">Overview: Components</a></li>
+<li class="nav-item"><a class="nav-link" href="/playback/overview-https-support.html">Overview: HTTPS Support</a></li>
+<li class="nav-item"><a class="nav-link" href="/coding-topics/overview-player-api.html">Overview: Player API</a></li>
+<li class="nav-item"><a class="nav-link" href="/coding-topics/pass-data-plugin.html">Pass Data to the Plugin</a></li>
+<li class="nav-item"><a class="nav-link" href="/coding-topics/react-player-loader.html">React Player Loader</a></li>
+<li class="nav-item"><a class="nav-link" href="/coding-topics/reporting-brightcove-player-configurations.html">Reporting on Brightcove Player Configurations</a></li>
+<li class="nav-item"><a class="nav-link" href="/coding-topics/requirejs-and-brightcove-player.html">RequireJS and Brightcove Player</a></li>
+<li class="nav-item"><a class="nav-link" href="/coding-topics/retrieve-bitrate-current-rendition.html">Retrieve Bitrate of Current Rendition</a></li>
+<li class="nav-item"><a class="nav-link" href="https://apis.support.brightcove.com/player-management/getting-started/step-step-player-management.html">Step-by-Step: Player Management</a></li>
+<li class="nav-item"><a class="nav-link" href="/coding-topics/step-step-plugin-development.html">Step-by-Step: Plugin Development</a></li>
+<li class="nav-item"><a class="nav-link" href="/coding-topics/step-step-videojs-plugin-generator.html">Step-by-Step: Video.js Plugin Generator</a></li>
+<li class="nav-item"><a class="nav-link" href="/coding-topics/using-bc-and-getplayer-methods.html">Using bc() and getPlayer() Methods</a></li>
+<li class="nav-item"><a class="nav-link" href="/troubleshooting/viewing-player-configuration.html">Viewing the Player Configuration</a></li>
+</ul>
+</li>
+<li class="nav-item section-title"><a class="nav-link" href="/content-protection/index.html"><span class="theme-icon-holder me-2">
+<i class="fa-solid fa-plus"></i></span> DRM &amp; Content Protection</a>
+<ul class="section-items list-unstyled nav flex-column pb-3" role="list" style="display:none;">
+<li class="nav-item"><a class="nav-link" href="https://studio.support.brightcove.com/players/configuring-player-content-restrictions.html">Configuring Player Content Restrictions</a></li>
+<li class="nav-item"><a class="nav-link" href="/content-protection/creating-dash-drm-manifest-brightcove-player.html">Creating a DASH DRM Manifest for the Brightcove Player</a></li>
+<li class="nav-item"><a class="nav-link" href="/troubleshooting/domain-restrictions-messaging.html">Domain Restrictions Messaging</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/configuring-brightcove-player-drm.html">DRM Plugin</a></li>
+<li class="nav-item"><a class="nav-link" href="/content-protection/overview-content-protection.html">Overview: Content Protection</a></li>
+<li class="nav-item"><a class="nav-link" href="/content-protection/policy-keys.html">Policy Keys</a></li>
+<li class="nav-item"><a class="nav-link" href="/content-protection/restricting-video-playback-using-ip-address.html">Restricting Video Playback Using IP Address</a></li>
+<li class="nav-item"><a class="nav-link" href="/content-protection/signed-urls-and-token-auth-live-stream.html">Signed URLs and Token Auth with a Live Stream</a></li>
+</ul>
+</li>
+<li class="nav-item section-title"><a class="nav-link" href="/live/index.html"><span class="theme-icon-holder me-2">
+<i class="fa-solid fa-plus"></i></span> Live</a>
+<ul class="section-items list-unstyled nav flex-column pb-3" role="list" style="display:none;">
+<li class="nav-item"><a class="nav-link" href="/live/live-hls.html">Live HLS</a></li>
+<li class="nav-item"><a class="nav-link" href="/live/live-stream-configuration.html">Live Stream Configuration</a></li>
+<li class="nav-item"><a class="nav-link" href="/live/playing-live-streams.html">Playing Live Streams</a></li>
+<li class="nav-item"><a class="nav-link" href="/content-protection/signed-urls-and-token-auth-live-stream.html">Signed URLs and Token Auth with a Live Stream</a></li>
+</ul>
+</li>
+<li class="nav-item section-title"><a class="nav-link" href="/playback/index.html"><span class="theme-icon-holder me-2">
+<i class="fa-solid fa-plus"></i></span> Playback</a>
+<ul class="section-items list-unstyled nav flex-column pb-3" role="list" style="display:none;">
+<li class="nav-item"><a class="nav-link" href="/playback/audio-only-player.html">Audio only player</a></li>
+<li class="nav-item"><a class="nav-link" href="/playback/autoplay-considerations.html">Autoplay Considerations</a></li>
+<li class="nav-item"><a class="nav-link" href="/troubleshooting/brightcove-playback-technology-app.html">Brightcove Playback Technology App</a></li>
+<li class="nav-item"><a class="nav-link" href="/playback/brightcove-player-accessibility.html">Brightcove Player Accessibility</a></li>
+<li class="nav-item"><a class="nav-link" href="/playback/bumper-videos.html">Bumper Videos</a></li>
+<li class="nav-item"><a class="nav-link" href="/playback/china-delivery-with-bcp.html">China Delivery</a></li>
+<li class="nav-item"><a class="nav-link" href="/playback/xdr-with-bcplayer.html">Cross-Device Resume</a></li>
+<li class="nav-item"><a class="nav-link" href="https://studio.support.brightcove.com/publish/deep-linking.html">Deep Linking</a></li>
+<li class="nav-item"><a class="nav-link" href="/playback/delivering-hls-video.html">Delivering HLS Video</a></li>
+<li class="nav-item"><a class="nav-link" href="/playback/using-delivery-rules-with-bcp.html">Delivery Rules</a></li>
+<li class="nav-item"><a class="nav-link" href="/playback/determining-which-rendition-will-play.html">Determining Which Rendition Will Play</a></li>
+<li class="nav-item"><a class="nav-link" href="/playback/forensic-watermarking-with-bcp.html">Forensic Watermarking</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/hls-plugin.html">HLS Plugin</a></li>
+<li class="nav-item"><a class="nav-link" href="/playback/implementing-cue-points-programmatically.html">Implementing Cue Points Programmatically</a></li>
+<li class="nav-item"><a class="nav-link" href="/playback/ios-and-brightcove-player.html">iOS and Brightcove Player</a></li>
+<li class="nav-item"><a class="nav-link" href="/playback/managing-video-bandwidth-video-cloud.html">Managing Video Bandwidth</a></li>
+<li class="nav-item"><a class="nav-link" href="/playback/multiple-audio-tracks.html">Multiple Audio Tracks</a></li>
+<li class="nav-item"><a class="nav-link" href="/playback/playback-restrictions-with-bcp.html">Playback Restrictions</a></li>
+<li class="nav-item"><a class="nav-link" href="/playback/overview-https-support.html">Overview: HTTPS Support</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/quality-selection-plugin.html">Quality Selection Plugin</a></li>
+<li class="nav-item"><a class="nav-link" href="/playback/static-url-delivery.html">Static URL Delivery</a></li>
+<li class="nav-item"><a class="nav-link" href="/playback/streaming-playready-protected-content-dynamic-delivery.html">Streaming PlayReady Protected Content</a></li>
+<li class="nav-item"><a class="nav-link" href="/playback/using-brightcove-player-tve.html">Using the Brightcove Player for TVE</a></li>
+<li class="nav-item"><a class="nav-link" href="/playback/brightcove-player-viewability.html">Viewability</a></li>
+<li class="nav-item"><a class="nav-link" href="/playback/using-screen-reader-brightcove-player.html">Using a Screen Reader with the Brightcove Player</a></li>
+</ul>
+</li>
+<li class="nav-item section-title"><a class="nav-link" href="/playlists/index.html"><span class="theme-icon-holder me-2">
+<i class="fa-solid fa-plus"></i></span> Playlists</a>
+<ul class="section-items list-unstyled nav flex-column pb-3" role="list" style="display:none;">
+<li class="nav-item"><a class="nav-link" href="/references/guide-playlist-api.html">Guide: Playlist API</a></li>
+<li class="nav-item"><a class="nav-link" href="/playlists/implementing-playlists.html">Implementing Playlists</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/playlist-ui-plugin.html">Playlist UI Plugin</a></li>
+<li class="nav-item"><a class="nav-link" href="/styling/styling-playlists.html">Styling Playlists</a></li>
+</ul>
+</li>
+<li class="nav-item section-title"><a class="nav-link" href="/plugins/index.html"><span class="theme-icon-holder me-2">
+<i class="fa-solid fa-plus"></i></span> Plugins</a>
+<ul class="section-items list-unstyled nav flex-column pb-3" role="list" style="display:none;">
+<li class="nav-item"><a class="nav-link" href="/plugins/360degvr-video-plugin.html">360º Video</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/ad-intelligence-plugin.html">Ad Intelligence Plugin</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/advertising-freewheel-plugin.html">Advertising with the FreeWheel Plugin</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/advertising-ima3-plugin.html">Advertising with the IMA3 Plugin</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/implementing-server-side-ads-brightcove-player.html">Advertising with SSAI</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/open-measurement-with-ssai.html">Advertising with SSAI and Open Measurement</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/airplay-plugin.html">AirPlay</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/brightcove-player-plugins.html">Brightcove Player Plugins</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/chromecast-plugin-brightcove-player.html">Chromecast</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/custom-endscreen-plugin.html">Custom Endscreen</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/display-error-messages-plugin.html">Display Error Messages</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/download-button-plugin.html">Download Button</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/configuring-brightcove-player-drm.html">DRM</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/google-analytics-plugin.html">Google Analytics</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/google-ima-dai.html">Google IMA DAI</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/google-tag-manager-plugin-brightcove-player.html">Google Tag Manager</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/google-pal-sdk.html">Google PAL SDK for Brightcove SSAI</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/hls-plugin.html">HLS</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/interactivity-viewer.html">Interactivity Viewer</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/kollective-ecdn-plugin.html">Kollective eCDN</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/live-dvrux-plugin.html">Live DVRUX</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/display-overlay-plugin.html">Overlay</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/overview-brightcove-player-plugins.html">Overview: Player Plugins</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/packaged-plugin.html">Packaged Plugins</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/picture-picture-plugin-aka-floating-or-pinned.html">Pinning Plugin</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/playerplugin-version-testing.html">Player/Plugin Version Testing</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/playlist-endscreen-plugin.html">Playlist Endscreen</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/playlist-ui-plugin.html">Playlist UI</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/plugin-registry.html">Plugin Registry</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/plugin-version-reference.html">Plugin Version Reference</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/quality-selection-plugin.html">Quality Selection</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/social-sharing-plugin.html">Social Media</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/tealium-plugin-brightcove-player.html">Tealium Tag Manager</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/thumbnails-plugin.html">Thumbnail Seeking</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/video-seo-schema-generator-plugin.html">Video SEO Schema Generator</a></li>
+</ul>
+</li>
+<li class="nav-item section-title"><a class="nav-link" href="/publish/index.html"><span class="theme-icon-holder me-2">
+<i class="fa-solid fa-plus"></i></span> Publishing Videos &amp; Players</a>
+<ul class="section-items list-unstyled nav flex-column pb-3" role="list" style="display:none;">
+<li class="nav-item"><a class="nav-link" href="/publish/adding-application-id-player-embed-code.html">Adding an Application ID to the Player Embed Code</a></li>
+<li class="nav-item"><a class="nav-link" href="/publish/assigning-video-player-programmatically.html">Assigning Video to Player Programmatically</a></li>
+<li class="nav-item"><a class="nav-link" href="/publish/available-options-advanced-page-embed-code.html">Options for Advanced (in-page) Embed Code</a></li>
+<li class="nav-item"><a class="nav-link" href="/publish/available-options-standard-iframe-embed-code.html">Options for Standard (iframe) Embed Code</a></li>
+<li class="nav-item"><a class="nav-link" href="/publish/brightcove-player-loader.html">Brightcove Player Loader</a></li>
+<li class="nav-item"><a class="nav-link" href="/publish/bulk-updating-brightcove-default-player.html">Bulk Updating Brightcove Default Player</a></li>
+<li class="nav-item"><a class="nav-link" href="/publish/choosing-correct-embed-code.html">Choosing the Correct Embed Code</a></li>
+<li class="nav-item"><a class="nav-link" href="/publish/delaying-player-instantiation.html">Delaying Player Instantiation</a></li>
+<li class="nav-item"><a class="nav-link" href="/publish/pre-release-player.html">Pre-release Player</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/social-sharing-plugin.html">Social Media Plugin</a></li>
+<li class="nav-item"><a class="nav-link" href="/publish/syndication-strategies.html">Syndication Strategies</a></li>
+<li class="nav-item"><a class="nav-link" href="/publish/using-non-brightcove-player.html">Using a Non-Brightcove Player</a></li>
+<li class="nav-item"><a class="nav-link" href="https://studio.support.brightcove.com/publish/using-multiple-players-one-page.html">Using Multiple Players on One Page</a></li>
+<li class="nav-item"><a class="nav-link" href="https://studio.support.brightcove.com/publish/using-reference-ids.html">Using Reference IDs</a></li>
+</ul>
+</li>
+<li class="nav-item section-title"><a class="nav-link" href="/styling/index.html"><span class="theme-icon-holder me-2">
+<i class="fa-solid fa-plus"></i></span> Styling &amp; Appearance</a>
+<ul class="section-items list-unstyled nav flex-column pb-3" role="list" style="display:none;">
+<li class="nav-item"><a class="nav-link" href="/styling/customizing-player-appearance.html">Customizing Player Appearance</a></li>
+<li class="nav-item"><a class="nav-link" href="/styling/brightcove-player-sample-player-styling-playground.html">Player Styling Playground</a></li>
+<li class="nav-item"><a class="nav-link" href="/getting-started/step-step-player-customization.html">Step-by-Step: Player Customization</a></li>
+<li class="nav-item"><a class="nav-link" href="/styling/responsive-sizing-brightcove-player.html">Responsive Sizing for the Brightcove Player</a></li>
+<li class="nav-item"><a class="nav-link" href="/styling/sizing-player.html">Sizing the Player</a></li>
+<li class="nav-item"><a class="nav-link" href="/styling/skins-and-player-versions.html">Skins and Player Versions</a></li>
+<li class="nav-item"><a class="nav-link" href="https://studio.support.brightcove.com/media/styling-captions.html">Styling Captions</a></li>
+<li class="nav-item"><a class="nav-link" href="/styling/styling-playlists.html">Styling Playlists</a></li>
+</ul>
+</li>
+<li class="nav-item section-title"><a class="nav-link" href="/troubleshooting/index.html"><span class="theme-icon-holder me-2">
+<i class="fa-solid fa-plus"></i></span> Troubleshooting</a>
+<ul class="section-items list-unstyled nav flex-column pb-3" role="list" style="display:none;">
+<li class="nav-item subsection-title">
+<a class="nav-link" href="/troubleshooting/index-ads.html">
+<span class="theme-icon-holder me-2"><i class="fa-solid fa-minus"></i></span> Advertising</a>
+<ul class="section-items list-unstyled nav flex-column pb-3" role="list" style="display:none;">
+<li class="nav-item section-doc"><a aria-current="page" class="nav-link" href="/troubleshooting/advertising-troubleshooting-checklist.html">Advertising Troubleshooting Checklist</a></li>
+</ul>
+</li>
+<li class="nav-item subsection-title">
+<a class="nav-link" href="/troubleshooting/index-logs.html">
+<span class="theme-icon-holder me-2"><i class="fa-solid fa-minus"></i></span> Capture logs</a>
+<ul class="section-items list-unstyled nav flex-column pb-3" role="list" style="display:none;">
+<li class="nav-item"><a class="nav-link" href="/troubleshooting/creating-charles-log.html">Creating a Charles Log</a></li>
+<li class="nav-item"><a class="nav-link" href="/troubleshooting/creating-network-log.html">Creating a Network Log</a></li>
+</ul>
+</li>
+<li class="nav-item subsection-title">
+<a class="nav-link" href="/troubleshooting/index-debugging.html">
+<span class="theme-icon-holder me-2"><i class="fa-solid fa-minus"></i></span> Debug player</a>
+<ul class="section-items list-unstyled nav flex-column pb-3" role="list" style="display:none;">
+<li class="nav-item"><a class="nav-link" href="/troubleshooting/brightcove-playback-technology-app.html">Brightcove Playback Technology App</a></li>
+<li class="nav-item"><a class="nav-link" href="/references/brightcove-player-error-reference.html">Brightcove Player Error Reference</a></li>
+<li class="nav-item"><a class="nav-link" href="/troubleshooting/brightcove-player-information-modal.html">Brightcove Player Information Modal</a></li>
+<li class="nav-item"><a class="nav-link" href="/troubleshooting/brightcove-player-troubleshooting-guide.html">Brightcove Player Troubleshooting Guide</a></li>
+<li class="nav-item"><a class="nav-link" href="/troubleshooting/domain-restrictions-messaging.html">Domain Restrictions Messaging</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/display-error-messages-plugin.html">Display Error Messages Plugin</a></li>
+<li class="nav-item"><a class="nav-link" href="/troubleshooting/manually-setting-player-version.html">Manually Setting the Player Version</a></li>
+<li class="nav-item"><a class="nav-link" href="/troubleshooting/player-debug-mode.html">Player Debug Mode</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/playerplugin-version-testing.html">Player/Plugin Version Testing</a></li>
+<li class="nav-item"><a class="nav-link" href="/troubleshooting/player-informational-properties.html">Player Informational Properties</a></li>
+<li class="nav-item"><a class="nav-link" href="/code-samples/brightcove-player-sample-live-custom-error-message.html">Sample: Live Custom Error Message</a></li>
+<li class="nav-item"><a class="nav-link" href="/troubleshooting/step-step-brightcove-player-debugger.html">Step-by-Step: Brightcove Player Debugger</a></li>
+<li class="nav-item"><a class="nav-link" href="/troubleshooting/running-network-path-trace.html">Running a Network Path Trace</a></li>
+<li class="nav-item"><a class="nav-link" href="/troubleshooting/using-player-reference.html">Using the Player Reference</a></li>
+<li class="nav-item"><a class="nav-link" href="/troubleshooting/vetting-brightcove-player-releases.html">Vetting Brightcove Player Releases</a></li>
+<li class="nav-item"><a class="nav-link" href="/troubleshooting/viewing-player-configuration.html">Viewing the Player Configuration</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="nav-item section-title"><a class="nav-link" href="/user-interface/index.html"><span class="theme-icon-holder me-2">
+<i class="fa-solid fa-plus"></i></span> User Interface</a>
+<ul class="section-items list-unstyled nav flex-column pb-3" role="list" style="display:none;">
+<li class="nav-item"><a class="nav-link" href="/user-interface/adding-captions-videos-programmatically.html">Adding Captions to Videos Programmatically</a></li>
+<li class="nav-item"><a class="nav-link" href="https://studio.support.brightcove.com/media/adding-chapters-video.html">Adding Chapters to a Video</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/custom-endscreen-plugin.html">Custom Endscreen Plugin</a></li>
+<li class="nav-item"><a class="nav-link" href="/plugins/display-overlay-plugin.html">Display Overlay Plugin</a></li>
+<li class="nav-item"><a class="nav-link" href="/user-interface/implementing-modaldialog.html">Implementing the ModalDialog</a></li>
+<li class="nav-item"><a class="nav-link" href="/user-interface/rename-608-708-captions.html">Rename 608/708 Captions in the Player</a></li>
+<li class="nav-item"><a class="nav-link" href="/user-interface/seek-buttons.html">Seek Buttons</a></li>
+<li class="nav-item"><a class="nav-link" href="/user-interface/volume-control.html">Volume Control</a></li>
+</ul>
+</li>
+<li class="nav-item section-title"><a class="nav-link" href="/references/index.html"><span class="theme-icon-holder me-2">
+<i class="fa-solid fa-plus"></i></span> References</a>
+<ul class="section-items list-unstyled nav flex-column pb-3" role="list" style="display:none;">
+<li class="nav-item"><a class="nav-link" href="/references/bcp7-migration-guide.html">Brightcove Player 7 Migration Guide</a></li>
+<li class="nav-item"><a class="nav-link" href="/brightcove-player/current-release/index.html">Brightcove Player API Documentation</a></li>
+<li class="nav-item"><a class="nav-link" href="/references/brightcove-player-cookies.html">Brightcove Player Cookies</a></li>
+<li class="nav-item"><a class="nav-link" href="/references/brightcove-player-error-reference.html">Brightcove Player Error Reference</a></li>
+<li class="nav-item"><a class="nav-link" href="/references/brightcove-player-system-requirements.html">Brightcove Player System Requirements</a></li>
+<li class="nav-item"><a class="nav-link" href="/references/catalog-search-architecture.html">Catalog Search Architecture</a></li>
+<li class="nav-item"><a class="nav-link" href="https://general.support.brightcove.com/general/known-issues-studio-brightcove-player-and-apis.html">Known Issues</a></li>
+<li class="nav-item"><a class="nav-link" href="/references/player-catalog.html">Player Catalog</a></li>
+<li class="nav-item"><a class="nav-link" href="/references/player-configuration-guide.html">Player Configuration Guide</a></li>
+<li class="nav-item"><a class="nav-link" href="/references/player-feature-support-browser.html">Player Feature Support by Browser</a></li>
+<li class="nav-item"><a class="nav-link" href="/references/player-metadata-bcinfo.html">Player Metadata from bcinfo</a></li>
+<li class="nav-item"><a class="nav-link" href="/brightcove-player/current-release/Player.html">Player Methods/Events API</a></li>
+<li class="nav-item"><a class="nav-link" href="/references/guide-playlist-api.html">Playlist API Guide</a></li>
+<li class="nav-item"><a class="nav-link" href="/references/video-metadata-mediainfo.html">Video Metadata from mediainfo</a></li>
+</ul>
+</li>
+<li class="nav-item section-title"><a class="nav-link" href="/release-notes/index.html"><span class="theme-icon-holder me-2">
+<i class="fa-solid fa-plus"></i></span> Release Notes</a>
+<ul class="section-items list-unstyled nav flex-column pb-3" role="list" style="display:none;">
+<li class="nav-item"><a class="nav-link" href="/release-notes/brightcove-player-release-notes.html">Brightcove Player Release Notes</a></li>
+</ul>
+</li>
+<li class="nav-item section-title"><a class="nav-link" href="/support/index.html"><span class="theme-icon-holder me-2">
+<i class="fa-solid fa-plus"></i></span> Support</a>
+<ul class="section-items list-unstyled nav flex-column pb-3" role="list" style="display:none;">
+<li class="nav-item"><a class="nav-link" href="/support/viewing-brightcove-system-status-page.html">Viewing the Brightcove System Status Page</a></li>
+<li class="nav-item"><a class="nav-link" href="/support/contact-sales.html">Contact Sales</a></li>
+<li class="nav-item"><a class="nav-link" href="/support/opening-case-with-brightcove-support.html">Opening a Support Case</a></li>
+<li class="nav-item"><a class="nav-link" href="/support/reset-support-portal-password.html">Reset Your Support Portal Password</a></li>
+</ul>
+</li>
+<li class="nav-item section-title"><a class="nav-link" href="/training/index.html"><span class="theme-icon-holder me-2">
+<i class="fa-solid fa-plus"></i></span> Training</a>
+<ul class="section-items list-unstyled nav flex-column pb-3" role="list" style="display:none;">
+<li class="nav-item"><a class="nav-link" href="/training/online-training-courses.html">All Online Training Courses</a></li>
+<li class="nav-item"><a class="nav-link" href="/training/developer-basics-videos.html">Developer Basics Videos</a></li>
+<li class="nav-item"><a class="nav-link" href="/training/player-development-training-videos.html">Player Development Training Videos</a></li>
+<li class="nav-item"><a class="nav-link" href="/training/training-demand-developing-brightcove-player.html">Training: Developing with the Brightcove Player</a></li>
+</ul>
+</li>
+<li class="nav-item section-title"><a class="nav-link" href="/standalone-player/index.html"><span class="theme-icon-holder me-2">
+<i class="fa-solid fa-plus"></i></span> Standalone Player Resources</a>
+<ul class="section-items list-unstyled nav flex-column pb-3" role="list" style="display:none;">
+<li class="nav-item"><a class="nav-link" href="/getting-started/index.html">Getting Started</a></li>
+<li class="nav-item"><a class="nav-link" href="/basics/index.html">Learn the Basics</a></li>
+<li class="nav-item"><a class="nav-link" href="https://studio.support.brightcove.com/players/index.html">Creating &amp; Customizing Players</a></li>
+<li class="nav-item"><a class="nav-link" href="/publish/index.html">Publishing Players</a></li>
+<li class="nav-item"><a class="nav-link" href="/standalone-player/publishing-videos.html">Publishing Videos with the Player</a></li>
+<li class="nav-item"><a class="nav-link" href="/references/player-configuration-guide.html">Player configuration guide</a></li>
+<li class="nav-item"><a class="nav-link" href="https://apis.support.brightcove.com/player-management/index.html">Player Management API</a></li>
+<li class="nav-item"><a class="nav-link" href="https://apis.support.brightcove.com/delivery-system/index.html">Delivery System API</a></li>
+<li class="nav-item"><a class="nav-link" href="https://sdks.support.brightcove.com/">Mobile SDKs</a></li>
+<li class="nav-item"><a class="nav-link" href="https://studio.support.brightcove.com/admin/general/managing-account-settings.html">Managing Accounts &amp; Users</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+</div>
+<div style="margin-top: 20px;">
+<div class="docs-content" style="padding-bottom: 0px;">
+<div class="container">
+<div class="docs-overview">
+<nav aria-label="breadcrumb">
+<ol class="breadcrumb">
+<li class="breadcrumb-item"><a class="theme-link" href="/">Home</a></li>
+<li class="breadcrumb-item"><a class="theme-link" href="/troubleshooting/">Troubleshooting</a></li>
+<li aria-current="page" class="breadcrumb-item active">Advertising Troubleshooting Checklist</li>
+</ol>
+</nav>
+</div>
+</div>
+</div>
+</div>
+<div class="docs-content">
+<div class="container">
+<div class="docs-overview py-5">
+<div class="centered-inpage-nav" id="centered_inpage_nav">
+<nav id="centered_toc">
+<select class="form-select select-focus" id="centered_in_page_toc"></select>
+</nav>
+</div>
+<br/>
+<h1>Advertising Troubleshooting Checklist</h1>
+<article class="bcls-article">
+<summary>In this topic, you will learn about common issues associated with advertising in Brightcove Player and how to resolve these issues.</summary>
+<section class="bcls-section">
+<h2 id="Introduction">Introduction</h2>
+<p>When integrating ad solutions with Brightcove Player, it is important to determine where an error occurs. Walk through the steps below to help determine where the issue is happening.</p>
+<p>If you are new to advertising concepts, review the <a href="/getting-started/learning-guide-video-advertising.html">Learning Guide: Video Advertising</a></p>
+<p>This topic covers two types of advertising. Choose the one that you are working with:</p>
+<ul>
+<li><a href="#Client_side_advertising">Client-side advertising (IMA3 VOD)</a></li>
+<li><a href="#Server_side_advertising">Server-side advertising (SSAI VOD)</a></li>
+</ul>
+<p>Once you complete the steps below and you still can't resolve the issue, then please open a support ticket.</p>
+</section>
+<section class="bcls-section">
+<h2 id="Client_side_advertising">Client-side advertising (IMA3 VOD)</h2>
+<p>If you are working with client-side ads using IMA3, walk through these steps:</p>
+<h3>Check ad tag URL</h3>
+<p>First, you want to make sure your ad tag URL is setup correctly and functioning properly.</p>
+<ol class="bcls-tasklist">
+<li>Load the ad server URL (aka ad tag) in your browser to see if it looks ok.</li>
+<li>Google provides a set of <a href="https://developers.google.com/interactive-media-ads/docs/sdks/html5/client-side/tags">sample ad tags</a>. Copy an ad tag URL and paste it into a browser to see the XML code.</li>
+<li>In a browser, navigate to the <a href="https://googleads.github.io/googleads-ima-html5/vsi/">IMA HTML5 Video Suite Inspector</a>.
+        <figure class="bcls-figure"><img alt="Video suite inspector" class="bcls-image--no-border" src="/assets/images/troubleshooting/ads/video-suite-inspector.webp"/>
+<figcaption class="bcls-caption--image">Video suite inspector</figcaption>
+</figure>
+</li>
+<li>Enter your VAST or VMAP ad tag without header bidding into the text field.</li>
+<li>Click <strong>Test Ad</strong>.</li>
+<li>You should see your ad playing in the <strong>Video Player</strong> area.</li>
+<li>If this does NOT work, here are some possible reasons:
+        <ul>
+<li>An issue with your ad server</li>
+<li>Ad targeting parameters are too specific to return an ad</li>
+<li>You don't have any default/fallback ads when ad targeting fails to find an ad</li>
+</ul>
+</li>
+</ol>
+<h3>Check ad events</h3>
+<p>You can also use a Brightcove demo page to see the Brightcove IMA3 SDK events associated with your ad tag URL.</p>
+<ol class="bcls-tasklist">
+<li>In a browser, open the <a href="https://solutions.brightcove.com/marguin/ima3-player-demo/">Brightcove IMA3 Plugin Demo</a>.</li>
+<li>In the <strong>Tag</strong> input area, enter your ad tag URL.</li>
+<li>Click <strong>Reload Player</strong>.</li>
+<li>Start video playback.</li>
+<li><p>You should see Brightcove IMA3 events and Brightcove Analytics events being displayed.</p>
+<figure class="bcls-figure"><img alt="Brightcove IMA3 Plugin Demo" class="bcls-image--no-border" src="/assets/images/troubleshooting/ads/bc-ima3-demo.webp"/>
+<figcaption class="bcls-caption--image">Brightcove IMA3 Plugin Demo</figcaption>
+</figure>
+</li>
+</ol>
+<h3>Test in standalone player</h3>
+<p>If your Ad Tag is correct and working in the previous steps, then build a standalone page with a Brightcove player and see if it works as expected.</p>
+<ol class="bcls-tasklist">
+<li>In Video Cloud Studio, navigate to the <strong>Players</strong> module and create a new player or use the default player.</li>
+<li>In the left navigation, click <strong>Advertising</strong>.</li>
+<li>
+<p>Select <strong>Enable Client-Side (IMA)</strong> and enter your ad tag URL.</p>
+<figure class="bcls-figure"><img alt="Studio CSAI" class="bcls-image--no-border" src="/assets/images/troubleshooting/ads/studio-csai.webp"/>
+<figcaption class="bcls-caption--image">Studio CSAI</figcaption>
+</figure>
+</li>
+<li>Click <strong>Save</strong>.</li>
+<li>Click <strong>Publish &amp; Embed</strong> and then click <strong>Publish</strong>.</li>
+<li>Copy the <strong>Advanced</strong> code and paste it into a simple HTML page.</li>
+<li>If your ads play, then continue.</li>
+</ol>
+<h3 id="Test_header_bidding">Test header bidding</h3>
+<p>If you are using header bidding, make sure you are performing tasks in the correct order to avoid race conditions. A good way to isolate an issue from a complexity of code is to start with a simple sample.</p>
+<ol class="bcls-tasklist">
+<li>Open the <a href="/advertising/jump-start-header-bidding-ad.html">Jump Start: Header Bidding Ad</a> document.</li>
+<li>Enter values for your Video Cloud Account ID and Video ID.</li>
+<li>Click <strong>Build the Player</strong>.</li>
+<li>If this works, click <strong>Copy Code to Clipboard</strong>.</li>
+<li>Restructure your code to perform tasks in the following order: (you can paste the code from the Jump Start which is in this order)
+        <ol>
+<li>Load prebid</li>
+<li>Load Brightcove Player</li>
+<li>Load IMA3 plugins</li>
+</ol>
+</li>
+<li>Test the new structure of code.</li>
+<li>If this works, modify the code in your .js file in the same way.</li>
+</ol>
+<h3>Ads still not playing?</h3>
+<p>If your ads are still not playing, please <a href="#Submit_your_issue">submit your issue</a>.</p>
+</section>
+<section class="bcls-section">
+<h2 id="Server_side_advertising">Server-side advertising (SSAI VOD)</h2>
+<p>If you are working with server-side ads with VOD, walk through these steps:</p>
+<aside class="bcls-aside bcls-aside--information">Due to the nature of SSAI, the first time the player is loaded, the configured ad won't play. With the first player load, ads are transcoded on the server. After the first player load, your ads will play.</aside>
+<h3>Check ad tag URL</h3>
+<p>First, you want to make sure your ad tag URL is setup correctly and functioning properly.</p>
+<ol class="bcls-tasklist-restart-rstep">
+<li>Load the ad server URL (aka ad tag) in your browser to see if it looks ok.</li>
+<li>Google provides a set of <a href="https://developers.google.com/interactive-media-ads/docs/sdks/html5/client-side/tags">sample ad tags</a>. Copy an ad tag URL and paste it into a browser to see the XML code.</li>
+<li>In a browser, navigate to the <a href="https://googleads.github.io/googleads-ima-html5/vsi/">IMA HTML5 Video Suite Inspector</a>.
+        <figure class="bcls-figure"><img alt="Video suite inspector" class="bcls-image--no-border" src="/assets/images/troubleshooting/ads/video-suite-inspector.webp"/>
+<figcaption class="bcls-caption--image">Video suite inspector</figcaption>
+</figure>
+</li>
+<li>Enter your VAST or VMAP ad tag without header bidding into the text field.</li>
+<li>Click <strong>Test Ad</strong>.</li>
+<li>You should see your ad playing in the <strong>Video Player</strong> area.</li>
+<li>If this does NOT work, here are some possible reasons:
+        <ul>
+<li>An issue with your ad server</li>
+<li>Ad targeting parameters are too specific to return an ad</li>
+<li>You don't have any default/fallback ads when ad targeting fails to find an ad</li>
+</ul>
+</li>
+</ol>
+<h3>Test in standalone player</h3>
+<p>If your Ad Tag is correct, build a standalone page with a Brightcove player and see if it works as expected.</p>
+<ol class="bcls-tasklist-restart">
+<li>In Video Cloud Studio, navigate to the <strong>Players</strong> module and create a new player or use the default player.</li>
+<li>In the left navigation, click <strong>Advertising</strong>.</li>
+<li>
+<p>Select <strong>Enable Server-Side (SSAI)</strong> and select your ad configuration.</p>
+<figure class="bcls-figure"><img alt="Studio SSAI" class="bcls-image--no-border" src="/assets/images/troubleshooting/ads/studio-ssai.webp"/>
+<figcaption class="bcls-caption--image">Studio SSAI</figcaption>
+</figure>
+</li>
+<li>Click <strong>Save</strong>.</li>
+<li>Click <strong>Publish &amp; Embed</strong> and then click <strong>Publish</strong>.</li>
+<li>Copy the <strong>Advanced</strong> code and paste it into a simple HTML page.</li>
+<li>If your ads play, then continue.</li>
+</ol>
+<h3>Ads still not playing?</h3>
+<p>If your ads are still not playing, please <a href="#Submit_your_issue">submit your issue</a>.</p>
+</section>
+<section class="bcls-section">
+<h2 id="Submit_your_issue">Submit your issue</h2>
+<p>Gather the following information and share it with the support team.</p>
+<ol class="bcls-tasklist-restart">
+<li>Take note of OS/browser/version where the issue occurs.</li>
+<li>Does the issue happen across several devices/networks?</li>
+<li>Include information on the testing you have done above.</li>
+<li>Log files from the standalone test will be helpful:
+        <ul>
+<li><a href="/troubleshooting/creating-charles-log.html">Creating a Charles Log</a></li>
+<li><a href="/troubleshooting/creating-network-log.html">Creating a Network Log</a></li>
+</ul>
+</li>
+<li>Use the following to enter your issue to the support team:
+        <ul>
+<li><a href="https://supportportal.brightcove.com/s/login/">Create a support ticket</a></li>
+</ul>
+</li>
+</ol>
+</section>
+</article>
+
+<nav class="right-side-nav" id="right_side_nav">
+<h6 class="toc">Page Contents</h6>
+<ul class="list-none" id="in_page_nav"></ul>
+</nav>
+
+</div>
+</div>
+</div>
+<div class="page-content" style="background-color: rgb(1, 5, 14);">
+<div class="container" style="width: 50%;">
+<footer class="py-5">
+<div class="row">
+<div class="col-6 col-md">
+<h5 class="h5-text">Brightcove Support</h5>
+<ul class="list-unstyled text-small" style="color: white ;">
+<li><a class="a-text" href="https://status.brightcove.com">System Status</a></li>
+<li><a class="a-text" href="https://supportportal.brightcove.com">Contact Support</a></li>
+<li><a class="a-text" href="https://support.brightcove.com/search.html">Search all documentation</a></li>
+</ul>
+</div>
+<div class="col-6 col-md">
+<h5 class="h5-text">Training</h5>
+<ul class="list-unstyled text-small">
+
+<li><a class="a-text" href="https://academy.brightcove.com/">Brightcove Academy</a></li>
+</ul>
+</div>
+<div class="col-6 col-md">
+<h5 class="h5-text">Brightcove</h5>
+<ul class="list-unstyled text-small">
+<li><a class="a-text" href="https://www.brightcove.com">Brightcove.com</a></li>
+<li><a class="a-text" href="https://community.brightcove.com/">Bright Spot Community</a></li>
+<li><a class="a-text" href="https://support.brightcove.com/product-updates.html">Product release notes</a></li>
+<li><a class="a-text" href="https://support.brightcove.com/doc-updates.html">Documentation updates</a></li>
+</ul>
+</div>
+</div>
+<div class="d-flex flex-column flex-sm-row justify-content-between py-4 my-4 border-top">
+<p>© Brightcove Inc. All rights reserved.</p>
+<a class="a-text" href="https://www.brightcove.com/en/legal/privacy">Privacy</a>
+<a class="a-text" href="https://www.brightcove.com/en/terms-and-conditions">Terms &amp; Conditions</a>
+<ul class="list-unstyled d-flex">
+<li class="ms-3"><a class="gf-social-linkedin" href="https://www.linkedin.com/company/16439" style="margin-right: 1rem;" target="_blank" title="LinkedIn"><i data-feather="linkedin" style="color:#8E9093;height: 1.25rem;"></i></a></li>
+<li class="ms-3"><a class="gf-social-twitter" href="https://twitter.com/brightcove" style="margin-right: 1rem;" target="_blank" title="Twitter"><i data-feather="twitter" style="color:#8E9093;height: 1.25rem;"></i></a></li>
+<li class="ms-3"><a class="gf-social-facebook" href="https://www.facebook.com/Brightcove" target="_blank" title="Facebook"><i data-feather="facebook" style="color:#8E9093;height: 1.25rem;"></i></a></li>
+</ul>
+</div>
+</footer>
+</div>
+</div>
+
+
+
+
+
+
+
+<style translate="no">
+    a.sj-paginator__page-number.sj-paginator__page-number--current.css-so0ov7 {
+      background-color: lightblue;
+    }
+    div.sj-tabs__tab {
+      margin-top: 3rem;
+      margin-left: .3rem;
+      border-top-left-radius: .4rem;
+      border-top-right-radius: .4rem;
+      background-color:#e8e8e8;
+    }
+
+    div.sj-tabs__tab.sj-tabs__tab--selected {
+      border-bottom-color: crimson;
+      background-color: #f8f8f8;
+    }
+
+    p.sj-results__result__description.css-p9jvyt {
+      font-size: 1rem;
+    }
+
+    .sj-result__text.css-31l7gp h3 {
+      color: navy;
+      font-size: 1.4rem;
+    }
+    </style>
+</body>
+</html>

@@ -6,4 +6,5 @@ data/indexes/
 .pytest_cache/
 .ipynb_checkpoints/
 .DS_Store
+adops-env/data/raw/
 adops-env/

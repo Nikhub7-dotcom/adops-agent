@@ -1,0 +1,2152 @@
+<!DOCTYPE html>
+<html class="html--no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="_SMhyxJ4MnU9eTUQQNMUwU5W18T5tjNF7A6mumIci-A" name="google-site-verification"/>
+<meta content="Header Bidding, Advanced Bidding, Header Bid, Pre-bid" name="keywords"/>
+<meta content="Troubleshooting Guide" name="description"/>
+<link href="/assets/images/favicon.ico" rel="shortcut icon" type="image/x-icon"/>
+<title>Prebid.js Troubleshooting Guide for Header Bidding</title>
+
+
+<link href="/assets/css/main-bundle.css?v=11" rel="stylesheet"/>
+
+<link href="/assets/images/favicon.png" rel="icon"/>
+<link href="/assets/images/apple-touch-icon.png" rel="apple-touch-icon"/>
+
+<link href="/troubleshooting/troubleshooting-guide.md" rel="alternate" title="Markdown source" type="text/markdown"/>
+
+<link href="/pagefind/pagefind-component-ui.css" rel="stylesheet"/>
+<style>
+      :root {
+        --pf-outline-focus: #3e86c3;
+        --pf-modal-max-width: 720px;
+        --pf-result-title-font-size: 15px;
+        --pf-font: inherit;
+      }
+      .pb-header .c-search { display: flex; align-items: center; height: 100%; }
+    </style>
+<link href="/assets/css/prism.css" rel="stylesheet"/>
+</head>
+<body>
+<header class="pb-header">
+<nav class="navbar navbar-expand-lg navbar-dark">
+<div class="container">
+<a class="navbar-brand" href="/index.html"><img alt="Prebid Logo" src="/assets/images/prebid-logo-knockout.svg"/></a>
+<button aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-target="#navbarSupportedContent" data-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="navbar-collapse collapse" id="navbarSupportedContent">
+<ul class="navbar-nav ml-md-auto">
+
+<li class="nav-item dropdown nav-item--overview">
+<a aria-expanded="false" aria-haspopup="true" class="nav-link dropdown-toggle pb-mobile-dropdown nav-link--overview" data-prebidclickid="0" data-toggle="dropdown" href="#" id="0" role="button">
+              Overview
+            </a>
+
+<div aria-labelledby="0" class="dropdown-menu dropdown-menu--overview">
+
+
+
+<div class="dropdown-section">
+<a class="dropdown-item dropdown-item--heading pb-menu-click" data-prebidclickid="" href="/overview/intro.html">Introduction</a>
+</div>
+<div class="dropdown-section">
+<a class="dropdown-item dropdown-item--heading pb-menu-click" data-prebidclickid="" href="/developers.html">Developers</a>
+</div>
+<div class="dropdown-section">
+<a class="dropdown-item dropdown-item--heading pb-menu-click" data-prebidclickid="" href="/adops/before-you-start.html">Ad Ops</a>
+</div>
+
+
+
+
+</div>
+</li>
+<li class="nav-item dropdown nav-item--product">
+<a aria-expanded="false" aria-haspopup="true" class="nav-link dropdown-toggle pb-mobile-dropdown nav-link--product" data-prebidclickid="1" data-toggle="dropdown" href="#" id="1" role="button">
+              Product
+            </a>
+
+<div aria-labelledby="1" class="dropdown-menu dropdown-menu--product">
+
+
+
+<div class="dropdown-section">
+<a class="dropdown-item dropdown-item--heading pb-menu-click" data-prebidclickid="prebidjs" href="/prebid/prebidjs.html">Prebid.js</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="prebidjs" href="/dev-docs/modules/index.html">Modules</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="prebidjs" href="/dev-docs/publisher-api-reference.html">Publisher API</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="prebidjs" href="/dev-docs/bidders.html">Bidder Params</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="prebidjs" href="/overview/analytics.html">Analytics</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="prebidjs" href="/dev-docs/plugins/index.html">Plugins</a>
+</div>
+
+
+<div class="dropdown-section">
+<a class="dropdown-item dropdown-item--heading pb-menu-click" data-prebidclickid="" href="/prebid-server/overview/prebid-server-overview.html">Prebid Server</a>
+</div>
+
+
+<div class="dropdown-section">
+<a class="dropdown-item dropdown-item--heading pb-menu-click" data-prebidclickid="" href="/prebid-mobile/prebid-mobile.html">Prebid Mobile</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="" href="/prebid-mobile/pbm-api/ios/code-integration-ios.html">iOS</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="" href="/prebid-mobile/pbm-api/android/code-integration-android.html">Android</a>
+</div>
+
+
+<div class="dropdown-section">
+<a class="dropdown-item dropdown-item--heading pb-menu-click" data-prebidclickid="" href="/formats/formats.html">Formats</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="" href="/formats/display.html">Display</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="" href="/formats/video.html">Video</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="" href="/formats/native.html">Native</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="" href="/formats/amp.html">AMP</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="" href="/formats/multiformat.html">Multi-Format</a>
+</div>
+</div>
+</li>
+<li class="nav-item dropdown nav-item--support">
+<a aria-expanded="false" aria-haspopup="true" class="nav-link dropdown-toggle pb-mobile-dropdown nav-link--support" data-prebidclickid="2" data-toggle="dropdown" href="#" id="2" role="button">
+              Support
+            </a>
+
+<div aria-labelledby="2" class="dropdown-menu dropdown-menu--support">
+
+
+
+<div class="dropdown-section">
+<a class="dropdown-item dropdown-item--heading pb-menu-click" data-prebidclickid="" href="/adops/before-you-start.html">Ad Ops</a>
+</div>
+
+
+<div class="dropdown-section">
+<a class="dropdown-item dropdown-item--heading pb-menu-click" data-prebidclickid="" href="/developers.html">Developers</a>
+</div>
+
+
+<div class="dropdown-section">
+<a class="dropdown-item dropdown-item--heading pb-menu-click" data-prebidclickid="" href="/support/index.html">Help</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="" href="/troubleshooting/troubleshooting.html">Troubleshooting</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="" href="/debugging/debugging.html">Debugging Extension</a>
+</div>
+
+
+<div class="dropdown-section">
+<a class="dropdown-item dropdown-item--heading pb-menu-click" data-prebidclickid="" href="/faq/faq.html">FAQ</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="" href="/dev-docs/faq.html">Prebid.js</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="" href="/faq/prebid-server-faq.html">Prebid Server</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="" href="/faq/prebid-mobile-faq.html">Prebid Mobile</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="" href="/dev-docs/release-notes.html">Release Notes</a>
+</div>
+</div>
+</li>
+<li class="nav-item dropdown nav-item--download">
+<a aria-expanded="false" aria-haspopup="true" class="nav-link dropdown-toggle pb-mobile-dropdown nav-link--download" data-prebidclickid="3" data-toggle="dropdown" href="#" id="3" role="button">
+              Download
+            </a>
+
+<div aria-labelledby="3" class="dropdown-menu dropdown-menu--download">
+
+
+
+<div class="dropdown-section">
+<a class="dropdown-item dropdown-item--heading pb-menu-click" data-prebidclickid="" href="/download.html">Prebid.js</a>
+</div>
+
+
+<div class="dropdown-section">
+<a class="dropdown-item dropdown-item--heading pb-menu-click" data-prebidclickid="" href="/prebid-mobile/prebid-mobile-download.html">Prebid Mobile</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="" href="https://github.com/prebid/prebid-mobile-ios">iOS</a>
+<a class="dropdown-item pb-menu-click" data-prebidclickid="" href="https://github.com/prebid/prebid-mobile-android">Android</a>
+</div>
+</div>
+</li>
+<li class="nav-item dropdown nav-item--resources">
+<a aria-expanded="false" aria-haspopup="true" class="nav-link dropdown-toggle pb-mobile-dropdown nav-link--resources" data-prebidclickid="4" data-toggle="dropdown" href="#" id="4" role="button">
+              Resources
+            </a>
+
+<div aria-labelledby="4" class="dropdown-menu dropdown-menu--resources">
+
+
+
+<div class="dropdown-section">
+<a class="dropdown-item dropdown-item--heading pb-menu-click" data-prebidclickid="" href="https://www.prebid.org">Prebid.org</a>
+</div>
+
+
+<div class="dropdown-section">
+<a class="dropdown-item dropdown-item--heading pb-menu-click" data-prebidclickid="" href="https://www.prebid.org/blog">Blog</a>
+</div>
+</div>
+</li>
+<li class="nav-item"><div class="c-search"></div></li>
+</ul>
+</div>
+</div>
+</nav>
+</header>
+
+<template id="pagefind-modal-template">
+<pagefind-modal reset-on-close="">
+<pagefind-modal-header>
+<pagefind-input placeholder="Search Prebid docs"></pagefind-input>
+</pagefind-modal-header>
+<pagefind-modal-body>
+<pagefind-filter-dropdown filter="section" label="Section" sort="count-desc"></pagefind-filter-dropdown>
+<pagefind-summary></pagefind-summary>
+<pagefind-results max-sub-results="3"></pagefind-results>
+</pagefind-modal-body>
+<pagefind-modal-footer>
+<pagefind-keyboard-hints></pagefind-keyboard-hints>
+</pagefind-modal-footer>
+</pagefind-modal>
+</template>
+<div class="container pb-docs-container">
+<div class="row">
+<div class="col-lg-3 sidebar" id="sidebar">
+<div>
+<button aria-controls="sidebarContent" aria-expanded="false" aria-label="Toggle Sidebar navigation" class="navbar-toggler d-lg-none" data-target="#sidebarContent" data-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse d-lg-block" id="sidebarContent">
+<div class="list-group">
+
+
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-0" data-toggle="collapse" href="#overview">
+<span class="menu-collapsed pb-sidebar-section pb-section-title">Overview</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="overview">
+
+
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#general">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">General</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="general">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/overview/intro-to-header-bidding.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Intro to Header Bidding</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/overview/intro.html">
+<span class="menu-collapsed pb-nav-item">Intro to Prebid</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/principles.html">
+<span class="menu-collapsed pb-nav-item">Project Principles</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/overview/statement-on-sustainability.html">
+<span class="menu-collapsed pb-nav-item">Statement on Sustainability</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/developers.html">
+<span class="menu-collapsed pb-nav-item">Developers</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/overview/glossary.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Glossary</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#codes-of-conduct">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Codes of Conduct</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="codes-of-conduct">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="https://prebid.org/code-of-conduct/">
+<span class="menu-collapsed pb-nav-item pb-first-item">Header Bidding</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/module-rules.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Module Rules</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#policies">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Policies</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="policies">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/policies/contribute.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Contributing</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/policies/ip-policy.html">
+<span class="menu-collapsed pb-nav-item">Prebid.org IP Policy</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/policies/privacy.html">
+<span class="menu-collapsed pb-nav-item">Privacy Policy</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/policies/antitrust.html">
+<span class="menu-collapsed pb-nav-item">Antitrust Policy</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/policies/cookies.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Cookies</span>
+</a>
+
+</div>
+
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-0 is-active" data-toggle="collapse" href="#prebidjs">
+<span class="menu-collapsed pb-sidebar-section pb-section-title">Prebid.js</span>
+</a>
+
+<div class="collapse sidebar-submenu is-active" id="prebidjs">
+
+
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#devquickstart">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">General</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="devquickstart">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid/prebidjs.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">What is Prebid.js</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/getting-started.html">
+<span class="menu-collapsed pb-nav-item">Getting Started for Developers</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid/prebidjs-flow-video.html">
+<span class="menu-collapsed pb-nav-item">Basic Impression Flow</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid/prebidjs-components-video.html">
+<span class="menu-collapsed pb-nav-item">Prebid.js Components</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/overview/analytics.html">
+<span class="menu-collapsed pb-nav-item">Analytics For Prebid</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/cmp-best-practices.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Consent Management Best Practices</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#pbjsexamples">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Examples</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="pbjsexamples">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/examples/basic-example.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Basic Example</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/examples/multi-format-example.html">
+<span class="menu-collapsed pb-nav-item">Multi-Format Ads</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/examples/native-ad-example.html">
+<span class="menu-collapsed pb-nav-item">Native Ads</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/examples/instream-banner-mix.html">
+<span class="menu-collapsed pb-nav-item">Instream Video and Banner Ads</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/examples/adunit-refresh.html">
+<span class="menu-collapsed pb-nav-item">Individual Ad Unit Refresh/Infinite Scroll</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/examples/no-adserver.html">
+<span class="menu-collapsed pb-nav-item">Running Prebid.js as an ad server</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/examples/no-adserver-safeframe.html">
+<span class="menu-collapsed pb-nav-item">Prebid as an ad server, cross-origin rendering</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/examples/s2s-only.html">
+<span class="menu-collapsed pb-nav-item">Server-side only bidding</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/examples/use-prebid-with-microsoft-ad-server.html">
+<span class="menu-collapsed pb-nav-item">Using Prebid.js with Microsoft Monetize Ad Server</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/examples/postbid.html">
+<span class="menu-collapsed pb-nav-item">Postbid Example</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/examples/custom-price-buckets.html">
+<span class="menu-collapsed pb-nav-item">Custom Price Granularity Buckets</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/examples/size-mapping.html">
+<span class="menu-collapsed pb-nav-item">Filter Sizes Dynamically with Labels</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/examples/meta-bid-filtering.html">
+<span class="menu-collapsed pb-nav-item">Meta Bid Filtering</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/examples/sync-tid.html">
+<span class="menu-collapsed pb-nav-item">Synchronize Transaction Ids With Another Library</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/examples/in-renderer-integration.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">In-renderer Integration</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1 is-active" data-toggle="collapse" href="#troubleshooting">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Troubleshooting</span>
+</a>
+
+<div class="collapse sidebar-submenu is-active" id="troubleshooting">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/faq.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Prebid.js FAQ</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2 is-active" href="/troubleshooting/troubleshooting-guide.html">
+<span class="menu-collapsed pb-nav-item is-active">Troubleshooting Guide</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/common-issues.html">
+<span class="menu-collapsed pb-nav-item">Common Issues</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/debugging/debugging.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Browser Extension for Debugging</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#reference">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Reference</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="reference">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/publisher-api-reference.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Publisher API Reference</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/internal-api-reference.html">
+<span class="menu-collapsed pb-nav-item">Internal API Reference</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/adunit-reference.html">
+<span class="menu-collapsed pb-nav-item">Ad Unit Reference</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/renderer.html">
+<span class="menu-collapsed pb-nav-item">Renderer</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/bidders.html">
+<span class="menu-collapsed pb-nav-item">Bidder Params</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/release-notes.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Prebid.js Release Notes</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#adapters">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Adding an Adapter</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="adapters">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/bidder-adaptor.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">How to Add a Bidder Adapter</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/integrate-with-the-prebid-analytics-api.html">
+<span class="menu-collapsed pb-nav-item">How to Add an Analytics Adapter</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/add-rtd-submodule.html">
+<span class="menu-collapsed pb-nav-item">How to Add A Real Time Data submodule</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/userId-module.html">
+<span class="menu-collapsed pb-nav-item">How to Add A User ID submodule</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/add-video-submodule.html">
+<span class="menu-collapsed pb-nav-item">How to Add a Prebid.js Video submodule</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/vendor-billing.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Vendor Billing in Prebid.js</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#pbjsmodules">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Prebid.js Modules</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="pbjsmodules">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/modules/">
+<span class="menu-collapsed pb-nav-item pb-first-item">Module Overview</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/modules/index.html#recommended-modules">
+<span class="menu-collapsed pb-nav-item">Recommended Modules</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/modules/index.html#general-modules">
+<span class="menu-collapsed pb-nav-item">General Modules</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/modules/index.html#vendor-specific-modules">
+<span class="menu-collapsed pb-nav-item">Vendor-Specific Modules</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/modules/index.html#user-id-modules">
+<span class="menu-collapsed pb-nav-item">User ID Modules</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/modules/index.html#loading-modules-separately">
+<span class="menu-collapsed pb-nav-item pb-last-item">Loading modules separately</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#external">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">External Interfaces</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="external">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/plugins/">
+<span class="menu-collapsed pb-nav-item pb-first-item">Plugins</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#features">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Features</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="features">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/features/adServerKvps.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Ad Server Key Values</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid/native-implementation.html">
+<span class="menu-collapsed pb-nav-item">Native Ads</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/show-multi-format-ads.html">
+<span class="menu-collapsed pb-nav-item">Multi-Format Ads</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/conditional-ad-units.html">
+<span class="menu-collapsed pb-nav-item">Conditional Ad Units</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/overview/what-is-post-bid.html">
+<span class="menu-collapsed pb-nav-item">Post-Bid</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/features/pbAdSlot.html">
+<span class="menu-collapsed pb-nav-item">Global Placement ID (GPID)</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/features/firstPartyData.html">
+<span class="menu-collapsed pb-nav-item">First Party Data</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/activity-controls.html">
+<span class="menu-collapsed pb-nav-item">Activity Controls</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/features/InterstitialAds.html">
+<span class="menu-collapsed pb-nav-item">Interstitial Ads</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/features/customDealRendering.html">
+<span class="menu-collapsed pb-nav-item">Custom Rendering for Deals</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/features/timeouts.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Timeouts</span>
+</a>
+
+</div>
+
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-0" data-toggle="collapse" href="#prebid-mobile">
+<span class="menu-collapsed pb-sidebar-section pb-section-title">Prebid Mobile</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="prebid-mobile">
+
+
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#general">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">General</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="general">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/prebid-mobile.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Overview</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/prebid-mobile-getting-started.html">
+<span class="menu-collapsed pb-nav-item">Getting Started With Prebid Mobile</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/updates-3.0/sdk-key-features.html">
+<span class="menu-collapsed pb-nav-item">Prebid Mobile 3.0</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/show-prebid-ads-on-amp-pages.html">
+<span class="menu-collapsed pb-nav-item">Prebid AMP</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/prebid-mobile-privacy-regulation.html">
+<span class="menu-collapsed pb-nav-item">Privacy Regulation</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/prebid-mobile-download.html">
+<span class="menu-collapsed pb-nav-item">Download</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/prebid-mobile-for-contributors.html">
+<span class="menu-collapsed pb-nav-item">For Contributors</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/faq/prebid-mobile-faq.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Prebid Mobile FAQ</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#ios">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">For iOS</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="ios">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/pbm-api/ios/code-integration-ios.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">SDK Integration</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/pbm-api/ios/pbm-targeting-ios.html">
+<span class="menu-collapsed pb-nav-item">Global Parameters</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/pbm-api/ios/ios-sdk-integration-gam-original-api.html">
+<span class="menu-collapsed pb-nav-item">GAM Bidding-Only Integration</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/modules/rendering/ios-sdk-integration-gam.html">
+<span class="menu-collapsed pb-nav-item">GAM Prebid-Rendered Integration</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/modules/rendering/ios-sdk-integration-admob.html">
+<span class="menu-collapsed pb-nav-item">AdMob</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/modules/rendering/ios-sdk-integration-max.html">
+<span class="menu-collapsed pb-nav-item">AppLovin MAX</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/modules/rendering/ios-sdk-integration-pb.html">
+<span class="menu-collapsed pb-nav-item">Custom Integration</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/modules/rendering/combined-ui-ux-policy.html">
+<span class="menu-collapsed pb-nav-item">Ad Experience Specification</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/modules/rendering/combined-ad-experience-controls.html">
+<span class="menu-collapsed pb-nav-item">Ad Experience Controls</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/pbm-api/ios/pbm-util-ios.html">
+<span class="menu-collapsed pb-nav-item">Prebid Utility Functions</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/pbm-api/ios/pbm-plugin-renderer.html">
+<span class="menu-collapsed pb-nav-item">Prebid Plugin Renderer</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/updates-3.0/ios/api-changes.html">
+<span class="menu-collapsed pb-nav-item">Prebid Mobile 3.0 API Changes</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile-ios/index.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">API Reference</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#android">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">For Android</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="android">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/pbm-api/android/code-integration-android.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">SDK Integration</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/pbm-api/android/pbm-targeting-android.html">
+<span class="menu-collapsed pb-nav-item">Global Parameters</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/pbm-api/android/android-sdk-integration-gam-original-api.html">
+<span class="menu-collapsed pb-nav-item">GAM Bidding-Only Integration</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/modules/rendering/android-sdk-integration-gam.html">
+<span class="menu-collapsed pb-nav-item">GAM Prebid-Rendered Integration</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/pbm-api/android/android-sdk-integration-nextgen-original-api.html">
+<span class="menu-collapsed pb-nav-item">Google Next-Gen SDK Bidding-Only Integration</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/modules/rendering/android-sdk-integration-nextgen.html">
+<span class="menu-collapsed pb-nav-item">Google Next-Gen SDK Prebid-Rendered Integration</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/modules/rendering/android-sdk-integration-admob.html">
+<span class="menu-collapsed pb-nav-item">AdMob</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/modules/rendering/android-sdk-integration-max.html">
+<span class="menu-collapsed pb-nav-item">AppLovin MAX</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/modules/rendering/android-sdk-integration-pb.html">
+<span class="menu-collapsed pb-nav-item">Custom Integration</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/modules/rendering/combined-ui-ux-policy.html">
+<span class="menu-collapsed pb-nav-item">Ad Experience Specification</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/modules/rendering/combined-ad-experience-controls.html">
+<span class="menu-collapsed pb-nav-item">Ad Experience Controls</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/pbm-api/android/pbm-util-android.html">
+<span class="menu-collapsed pb-nav-item">Prebid Utility Functions</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/pbm-api/android/pbm-plugin-renderer.html">
+<span class="menu-collapsed pb-nav-item">Prebid Plugin Renderer</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile/updates-3.0/android/api-changes.html">
+<span class="menu-collapsed pb-nav-item">Prebid Mobile 3.0 API Changes</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-mobile-android/index.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">API Reference</span>
+</a>
+
+</div>
+
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-0" data-toggle="collapse" href="#ad-ops">
+<span class="menu-collapsed pb-sidebar-section pb-section-title">Ad Ops</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="ad-ops">
+
+
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#adopsoverview">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">General</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="adopsoverview">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/before-you-start.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Ad Ops Overview</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#adopsess">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Ad Ops Essentials</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="adopsess">
+
+
+
+<span class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2">
+<span class="menu-collapsed pb-nav-item pb-first-item pb-nav-item--title">Planning</span>
+</span>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/adops-planning-guide.html">
+<span class="menu-collapsed pb-nav-item">Planning Guide</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/ad-server-integration.html">
+<span class="menu-collapsed pb-nav-item">Ad Server Integration</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/send-all-vs-top-price.html">
+<span class="menu-collapsed pb-nav-item">Send All Bids vs Top Price</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/line-item-creation.html">
+<span class="menu-collapsed pb-nav-item">Line Item Creation</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/price-granularity.html">
+<span class="menu-collapsed pb-nav-item">Price Granularity</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/creative-considerations.html">
+<span class="menu-collapsed pb-nav-item">Creative Considerations</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/mobile-adops.html">
+<span class="menu-collapsed pb-nav-item">Prebid Mobile AdOps</span>
+</a>
+
+
+<span class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2">
+<span class="menu-collapsed pb-nav-item pb-nav-item--title">Ad Ops Information</span>
+</span>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/key-values.html">
+<span class="menu-collapsed pb-nav-item">Key Values</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/overview/prebid-universal-creative.html">
+<span class="menu-collapsed pb-nav-item">Prebid Universal Creative</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/deals.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Deals in Prebid</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#adopssetup">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Ad Server Setup</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="adopssetup">
+
+
+
+<span class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2">
+<span class="menu-collapsed pb-nav-item pb-first-item pb-nav-item--title">Google Ad Manager</span>
+</span>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/gam-hbt-step-by-step.html">
+<span class="menu-collapsed pb-nav-item">Header Bidding Trafficking Setup</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/step-by-step.html">
+<span class="menu-collapsed pb-nav-item">Line Item Setup</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/gam-creative-banner-sbs.html">
+<span class="menu-collapsed pb-nav-item">Creative Setup: Banner/In-Renderer/AMP</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/gam-native.html">
+<span class="menu-collapsed pb-nav-item">Creative Setup: Native</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/setting-up-prebid-video-in-dfp.html">
+<span class="menu-collapsed pb-nav-item">Creative Setup: Video</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/mobile-rendering-gam-line-item-setup.html">
+<span class="menu-collapsed pb-nav-item">Mobile: Setting up GAM for Prebid-Rendered</span>
+</a>
+
+
+<span class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2">
+<span class="menu-collapsed pb-nav-item pb-nav-item--title">Freewheel</span>
+</span>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/setting-up-prebid-video-in-freewheel.html">
+<span class="menu-collapsed pb-nav-item">Setting up Long-Form Video</span>
+</a>
+
+
+<span class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2">
+<span class="menu-collapsed pb-nav-item pb-nav-item--title">Microsoft Monetize Publisher</span>
+</span>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/setting-up-prebid-with-the-appnexus-ad-server.html">
+<span class="menu-collapsed pb-nav-item">Setting up Prebid</span>
+</a>
+
+
+<span class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2">
+<span class="menu-collapsed pb-nav-item pb-nav-item--title">Smart Ad Server</span>
+</span>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/setting-up-prebidjs-with-Smart-Ad-Server.html">
+<span class="menu-collapsed pb-nav-item">Setting up Prebid</span>
+</a>
+
+
+<span class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2">
+<span class="menu-collapsed pb-nav-item pb-nav-item--title">AdMob</span>
+</span>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/mobile-rendering-admob-line-item-setup.html">
+<span class="menu-collapsed pb-nav-item">Mediation Group - AdMob</span>
+</a>
+
+
+<span class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2">
+<span class="menu-collapsed pb-nav-item pb-nav-item--title">AppLovin MAX</span>
+</span>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/mobile-rendering-max-line-item-setup.html">
+<span class="menu-collapsed pb-nav-item">Custom Network - MAX</span>
+</a>
+
+
+<span class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2">
+<span class="menu-collapsed pb-nav-item pb-nav-item--title">Other Ad Servers</span>
+</span>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/adops/adops-general-sbs.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">General Ad Server Setup</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#optimization">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Optimization</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="optimization">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/overview/optimal-header-bidding-setup.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Analyze Header Bidding Setup</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/overview/how-many-bidders-for-header-bidding.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Optimize Header Bidding Setup</span>
+</a>
+
+</div>
+
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-0" data-toggle="collapse" href="#prebid-video">
+<span class="menu-collapsed pb-sidebar-section pb-section-title">Prebid Video</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="prebid-video">
+
+
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#vidoverview">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">General</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="vidoverview">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-video/video-overview.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Prebid.js for Video Overview</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-video/video-getting-started.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Getting Started with Video for Prebid.js</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#pbjsVideoModule">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Prebid.js Video Module</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="pbjsVideoModule">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-video/video-module.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Prebid Video Module</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-video/video-integrating-solo.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Integrating Prebid.js with video on your own</span>
+</a>
+
+</div>
+
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-0" data-toggle="collapse" href="#prebid-server">
+<span class="menu-collapsed pb-sidebar-section pb-section-title">Prebid Server</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="prebid-server">
+
+
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#serveroverview">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">General</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="serveroverview">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/overview/prebid-server-overview.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Overview</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/use-cases/pbs-pbjs.html">
+<span class="menu-collapsed pb-nav-item">PBS+Prebid.js</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/use-cases/pbs-sdk.html">
+<span class="menu-collapsed pb-nav-item">PBS+SDK</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/use-cases/pbs-amp.html">
+<span class="menu-collapsed pb-nav-item">PBS+AMP</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/use-cases/pbs-lfv.html">
+<span class="menu-collapsed pb-nav-item">PBS+Long-Form Video</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/use-cases/pbs-dooh.html">
+<span class="menu-collapsed pb-nav-item">PBS+Digital Out Of Home</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/hosting/pbs-hosting.html">
+<span class="menu-collapsed pb-nav-item">Hosting Your Own PBS</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/pbs-bidders.html">
+<span class="menu-collapsed pb-nav-item">Bid Adapter List</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/faq/prebid-server-faq.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Prebid Server FAQ</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#pbsversions">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Versions</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="pbsversions">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/versions/pbs-versions-overview.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Overview</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/versions/pbs-versions-go.html">
+<span class="menu-collapsed pb-nav-item">Go</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/versions/pbs-versions-java.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Java</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#serverfeatures">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Product Features</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="serverfeatures">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/features/pbs-feature-idx.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Feature Summary</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/features/pbs-native.html">
+<span class="menu-collapsed pb-nav-item">Native</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/features/pbs-audio.html">
+<span class="menu-collapsed pb-nav-item">Audio</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/features/pbs-caching.html">
+<span class="menu-collapsed pb-nav-item">Caching</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/features/pbs-currency.html">
+<span class="menu-collapsed pb-nav-item">Currency Conversion</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/features/pbs-floors.html">
+<span class="menu-collapsed pb-nav-item">Floors</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/features/pbs-privacy.html">
+<span class="menu-collapsed pb-nav-item">Privacy Support (GDPR, CCPA, etc)</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/features/pbs-interstitials.html">
+<span class="menu-collapsed pb-nav-item">Interstitials</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/features/pbs-storedreqs.html">
+<span class="menu-collapsed pb-nav-item">Stored Requests</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/features/pbs-deals.html">
+<span class="menu-collapsed pb-nav-item">Deals</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/features/pbs-fpd.html">
+<span class="menu-collapsed pb-nav-item">First Party Data</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/pbs-modules/">
+<span class="menu-collapsed pb-nav-item">Modules</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/features/pbs-pbc-storage.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Prebid Cache Storage</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#serverdevelopers">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Developers</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="serverdevelopers">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/developers/pbs-cookie-sync.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Cookie Sync</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/developers/add-new-bidder-go.html">
+<span class="menu-collapsed pb-nav-item">Building a Bid Adapter</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/developers/pbs-build-an-analytics-adapter.html">
+<span class="menu-collapsed pb-nav-item">Building an Analytics Adapter</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/developers/add-a-module.html">
+<span class="menu-collapsed pb-nav-item">Building a Module</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/developers/add-a-privacy-module.html">
+<span class="menu-collapsed pb-nav-item">Building a Privacy Module</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/developers/code-reviews.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Code Reviews</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#pbsendpoints">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Endpoints</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="pbsendpoints">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/endpoints/pbs-endpoint-overview.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Overview</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/endpoints/info/pbs-endpoint-info.html">
+<span class="menu-collapsed pb-nav-item">/info</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/endpoints/pbs-endpoint-cookieSync.html">
+<span class="menu-collapsed pb-nav-item">/cookie_sync</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/endpoints/openrtb2/pbs-endpoint-auction.html">
+<span class="menu-collapsed pb-nav-item">/openrtb2/auction</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/endpoints/openrtb2/pbs-endpoint-amp.html">
+<span class="menu-collapsed pb-nav-item">/openrtb2/amp</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/endpoints/openrtb2/pbs-endpoint-video.html">
+<span class="menu-collapsed pb-nav-item">/openrtb2/video</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/endpoints/pbs-endpoint-setuid.html">
+<span class="menu-collapsed pb-nav-item">/setuid</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/endpoints/pbs-endpoint-getuids.html">
+<span class="menu-collapsed pb-nav-item">/getuids</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/endpoints/pbs-endpoint-status.html">
+<span class="menu-collapsed pb-nav-item">/status</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/endpoints/pbs-endpoint-version.html">
+<span class="menu-collapsed pb-nav-item">/version</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/endpoints/pbs-endpoint-event.html">
+<span class="menu-collapsed pb-nav-item">Event Endpoints</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/endpoints/pbs-endpoint-admin.html">
+<span class="menu-collapsed pb-nav-item">Admin Endpoints</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/prebid-server/endpoints/pbs-endpoints-pbc.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Prebid Cache Endpoints</span>
+</a>
+
+</div>
+
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-0" data-toggle="collapse" href="#formats">
+<span class="menu-collapsed pb-sidebar-section pb-section-title">Formats</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="formats">
+
+
+
+
+
+
+
+<a class="list-group-item list-group-item-action list-group-item--level-1" href="/formats/formats.html">
+<span class="menu-collapsed pb-nav-item">Overview</span>
+</a>
+
+
+
+<a class="list-group-item list-group-item-action list-group-item--level-1" href="/formats/display.html">
+<span class="menu-collapsed pb-nav-item">Display</span>
+</a>
+
+
+
+<a class="list-group-item list-group-item-action list-group-item--level-1" href="/formats/video.html">
+<span class="menu-collapsed pb-nav-item">Video</span>
+</a>
+
+
+
+<a class="list-group-item list-group-item-action list-group-item--level-1" href="/formats/ctv.html">
+<span class="menu-collapsed pb-nav-item">Connected TV</span>
+</a>
+
+
+
+<a class="list-group-item list-group-item-action list-group-item--level-1" href="/prebid/native-implementation.html">
+<span class="menu-collapsed pb-nav-item">Native</span>
+</a>
+
+
+
+<a class="list-group-item list-group-item-action list-group-item--level-1" href="/formats/amp.html">
+<span class="menu-collapsed pb-nav-item">AMP</span>
+</a>
+
+
+
+<a class="list-group-item list-group-item-action list-group-item--level-1" href="/dev-docs/show-multi-format-ads.html">
+<span class="menu-collapsed pb-nav-item">Multi-Format</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-0" data-toggle="collapse" href="#support">
+<span class="menu-collapsed pb-sidebar-section pb-section-title">Support</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="support">
+
+
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#supportoverview">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Overview</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="supportoverview">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/support/">
+<span class="menu-collapsed pb-nav-item pb-first-item">Help</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/troubleshooting/troubleshooting.html">
+<span class="menu-collapsed pb-nav-item">Troubleshooting</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/faq/faq.html">
+<span class="menu-collapsed pb-nav-item">FAQs</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/dev-docs/release-notes.html">
+<span class="menu-collapsed pb-nav-item">Release Notes</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="https://prebid.org/blog/">
+<span class="menu-collapsed pb-nav-item pb-last-item">Blog</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#privacy">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Privacy Resources</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="privacy">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/support/privacy-resources.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Prebid Privacy Overview</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/features/mspa-usnat.html">
+<span class="menu-collapsed pb-nav-item">Prebid US Compliance</span>
+</a>
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/features/ac-quebec.html">
+<span class="menu-collapsed pb-nav-item pb-last-item">Prebid and Quebec Privacy Support</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-1" data-toggle="collapse" href="#sustainability">
+<span class="menu-collapsed pb-sidebar-section pb-section-subtitle">Sustainability Resources</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="sustainability">
+
+
+
+<a class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-2" href="/support/sustainability-portal.html">
+<span class="menu-collapsed pb-nav-item pb-first-item">Sustainability Portal</span>
+</a>
+
+</div>
+
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-0" data-toggle="collapse" href="#tools">
+<span class="menu-collapsed pb-sidebar-section pb-section-title">Tools</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="tools">
+
+
+
+
+
+
+
+<a class="list-group-item list-group-item-action list-group-item--level-1" href="/tools/line-item-manager.html">
+<span class="menu-collapsed pb-nav-item">Line Item Manager</span>
+</a>
+
+
+
+<a class="list-group-item list-group-item-action list-group-item--level-1" href="/tools/professor-prebid.html">
+<span class="menu-collapsed pb-nav-item">Professor Prebid</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-0" data-toggle="collapse" href="#prebid-identity">
+<span class="menu-collapsed pb-sidebar-section pb-section-title">Prebid Identity</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="prebid-identity">
+
+
+
+
+
+
+
+<a class="list-group-item list-group-item-action list-group-item--level-1" href="/identity/prebid-identity.html">
+<span class="menu-collapsed pb-nav-item">Identity Overview</span>
+</a>
+
+
+
+<a class="list-group-item list-group-item-action list-group-item--level-1" href="/identity/sharedid.html">
+<span class="menu-collapsed pb-nav-item">SharedID</span>
+</a>
+
+</div>
+
+<a aria-expanded="false" class="list-group-item list-group-item-action flex-column align-items-start list-group-item--level-0" data-toggle="collapse" href="#prebid-agents">
+<span class="menu-collapsed pb-sidebar-section pb-section-title">Prebid Agents</span>
+</a>
+
+<div class="collapse sidebar-submenu" id="prebid-agents">
+
+
+
+
+
+
+
+<a class="list-group-item list-group-item-action list-group-item--level-1" href="/agents/salesagent.html">
+<span class="menu-collapsed pb-nav-item">Salesagent</span>
+</a>
+
+</div>
+
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-9">
+<div class="pb-content" data-pagefind-body="" data-pagefind-filter="section:Prebid.js" markdown="1"><p class="small text-right" data-pagefind-ignore=""><a href="/troubleshooting/troubleshooting-guide.md" type="text/markdown">View as Markdown</a></p>
+<h1 id="troubleshooting-prebidjs">Troubleshooting Prebid.js</h1>
+<p class="no_toc">This guide will provide several sequential steps to help troubleshoot your Prebid.js integration.</p>
+<ul id="markdown-toc">
+<li><a href="#troubleshooting-prebidjs" id="markdown-toc-troubleshooting-prebidjs">Troubleshooting Prebid.js</a> <ul>
+<li><a href="#check-your-prebid-version" id="markdown-toc-check-your-prebid-version">Check your Prebid version</a></li>
+<li><a href="#turn-on-prebidjs-debug-messages" id="markdown-toc-turn-on-prebidjs-debug-messages">Turn on Prebid.js debug messages</a></li>
+<li><a href="#verify-your-config" id="markdown-toc-verify-your-config">Verify your config</a></li>
+<li><a href="#turn-on-your-ad-servers-developer-console" id="markdown-toc-turn-on-your-ad-servers-developer-console">Turn on your ad server’s developer console</a></li>
+<li><a href="#delay-the-ad-server-call-so-key-values-can-be-set" id="markdown-toc-delay-the-ad-server-call-so-key-values-can-be-set">Delay the ad server call so key-values can be set</a></li>
+<li><a href="#verify-ad-unit-setup" id="markdown-toc-verify-ad-unit-setup">Verify ad unit setup</a></li>
+<li><a href="#check-the-ad-units-on-the-page" id="markdown-toc-check-the-ad-units-on-the-page">Check the ad units on the page</a></li>
+<li><a href="#modify-or-inject-bid-responses-for-testing" id="markdown-toc-modify-or-inject-bid-responses-for-testing">Modify or inject bid responses for testing</a></li>
+<li><a href="#define-prebid-server-responses" id="markdown-toc-define-prebid-server-responses">Define Prebid Server Responses</a></li>
+<li><a href="#list-your-bids-and-bidders" id="markdown-toc-list-your-bids-and-bidders">List your Bids and Bidders</a></li>
+<li><a href="#see-all-bids-in-the-console" id="markdown-toc-see-all-bids-in-the-console">See all bids in the console</a></li>
+<li><a href="#see-all-winning-bids-in-the-console" id="markdown-toc-see-all-winning-bids-in-the-console">See all winning bids in the console</a></li>
+<li><a href="#verify-ad-server-targeting" id="markdown-toc-verify-ad-server-targeting">Verify ad server targeting</a></li>
+<li><a href="#check-the-ad-servers-auction" id="markdown-toc-check-the-ad-servers-auction">Check the Ad Server’s Auction</a></li>
+<li><a href="#look-for-the-winning-bid" id="markdown-toc-look-for-the-winning-bid">Look for the Winning Bid</a></li>
+<li><a href="#common-bid-response-parameters" id="markdown-toc-common-bid-response-parameters">Common Bid Response Parameters</a></li>
+<li><a href="#configure-auction-options-with-logging" id="markdown-toc-configure-auction-options-with-logging">Configure Auction Options with Logging</a></li>
+<li><a href="#related-topics" id="markdown-toc-related-topics">Related Topics</a></li>
+</ul>
+</li>
+</ul>
+<hr/>
+<h2 id="check-your-prebid-version">Check your Prebid version</h2>
+<p>The open source code in Prebid.js can change frequently. To see what version of Prebid.js you are using, open your browser console and type <code class="language-plaintext highlighter-rouge">pbjs.version;</code>.</p>
+<p><img alt="Check Prebid.js version" src="/assets/images/troubleshooting/pb-tsg-check-version.png" title="Check Prebid.js version"/></p>
+<hr/>
+<h2 id="turn-on-prebidjs-debug-messages">Turn on Prebid.js debug messages</h2>
+<p>Add <code class="language-plaintext highlighter-rouge">pbjs_debug=true</code> to the end of your page’s URL. For example:</p>
+<div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code>/pbjs_demo.html?pbjs_debug=true
+</code></pre></div></div>
+<p>This will add two types of messages to your browser’s developer console:</p>
+<ol>
+<li>Prebid.js suppresses Javascript errors in the normal mode to not break the rest of your page. Adding the <code class="language-plaintext highlighter-rouge">pbjs_debug</code> parameter will expose the Javascript errors.</li>
+<li>You’ll find additional debug messages. Filter the messages by string <code class="language-plaintext highlighter-rouge">MESSAGE</code>:. For example:</li>
+</ol>
+<p><img alt="Prebid.js message log" height="50%" src="/assets/images/troubleshooting/pbjs_debug-console-log.png" title="Prebid.js message log" width="50%"/></p>
+<table class="table table-bordered table-striped">
+<thead>
+<tr>
+<th style="text-align: left">Message</th>
+<th style="text-align: left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left">Calling bidder</td>
+<td style="text-align: left">When Prebid.js sends out bid requests, this message is logged</td>
+</tr>
+<tr>
+<td style="text-align: left">Set key value for placement</td>
+<td style="text-align: left">After all the bids came back, or when timeout is reached, prebid.js will set keyword targeting for the defined ad units.</td>
+</tr>
+<tr>
+<td style="text-align: left">Calling renderAd</td>
+<td style="text-align: left">If a header bidding bid wins the ad server’s auction, prebid.js will render the winning bid’s creative.</td>
+</tr>
+</tbody>
+</table>
+<p>Starting with Prebid.js 11.29.0, turning on debug mode also loads the <a href="/dev-docs/modules/devtoolsMcp.html">DevTools MCP module</a>, which lets an AI agent using Chrome DevTools inspect auctions, bids, events and config on the page.</p>
+<hr/>
+<h2 id="verify-your-config">Verify your config</h2>
+<p>In your browser Console tab, insert <code class="language-plaintext highlighter-rouge">pbjs.getConfig()</code> in the command line. Check for basic setup in the output, including:</p>
+<ul>
+<li>selected timeout,</li>
+<li>selected priceGranularity.</li>
+</ul>
+<p><img alt="Verfiy your config" height="70%" src="/assets/images/troubleshooting/pbjs-check-config.png" title="Verfiy your config" width="70%"/></p>
+<hr/>
+<h2 id="turn-on-your-ad-servers-developer-console">Turn on your ad server’s developer console</h2>
+<p>The ad server’s developer console usually provide information such as targeting, latency, and key events logging. For example, here is a screenshot of GAM’s GPT developer console logs:</p>
+<p><img alt="Prebid.js Debug Console" height="70%" src="/assets/images/troubleshooting/googfc.png" width="70%"/></p>
+<hr/>
+<h2 id="delay-the-ad-server-call-so-key-values-can-be-set">Delay the ad server call so key-values can be set</h2>
+<p>Make sure that you delay the calls to the ad server. This allows the targeting key-values to be set before the auction in the ad server occurs.</p>
+<p>Within GAM, this is achieved by adding the following code to your page.  It should be called before any of the ad server code to make sure it runs first.</p>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">var</span> <span class="nx">googletag</span> <span class="o">=</span> <span class="nx">googletag</span> <span class="o">||</span> <span class="p">{};</span>
+<span class="nx">googletag</span><span class="p">.</span><span class="nx">cmd</span> <span class="o">=</span> <span class="nx">googletag</span><span class="p">.</span><span class="nx">cmd</span> <span class="o">||</span> <span class="p">[];</span>
+<span class="nx">googletag</span><span class="p">.</span><span class="nx">cmd</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="kd">function</span><span class="p">()</span> <span class="p">{</span>
+     <span class="nx">googletag</span><span class="p">.</span><span class="nx">pubads</span><span class="p">().</span><span class="nx">disableInitialLoad</span><span class="p">();</span>
+<span class="p">});</span>
+</code></pre></div></div>
+<hr/>
+<h2 id="verify-ad-unit-setup">Verify ad unit setup</h2>
+<p>In your browser Console tab, insert <code class="language-plaintext highlighter-rouge">pbjs.adUnits</code> in the command line. Check for correctly implemented ad units on-page in the output, including correct bidder, media type, sizes.</p>
+<p><img alt="Verify ad unit setup" height="70%" src="/assets/images/troubleshooting/pbjs-verify-ad-unit-setup.png" width="70%"/></p>
+<hr/>
+<h2 id="check-the-ad-units-on-the-page">Check the ad units on the page</h2>
+<p>Make sure the ad units configured for Prebid.js match up with the ad units that have been set up in your ad server.</p>
+<p>You can review what ad units have been configured for Prebid by opening your browser console and typing <code class="language-plaintext highlighter-rouge">pbjs.getBidResponses();</code>. This also shows what bids have been returned from each of the bidder partners in chronological order as shown in the screenshot below:</p>
+<p><img alt="Check ad units" height="70%" src="/assets/images/troubleshooting/pbjs-check-adunits.png" width="70%"/></p>
+<p><strong>Expanded view of bid responses</strong></p>
+<p><img alt="Check ad units" height="50%" src="/assets/images/troubleshooting/pbjs-list-bidders.png" width="50%"/></p>
+<p>To see all of the winning bids, open your browser console and type <code class="language-plaintext highlighter-rouge">pbjs.getAllWinningBids();</code>.</p>
+<p class="pb-alert pb-alert-warning">Keep in mind that any bid responses that come back after the <a href="/dev-docs/publisher-api-reference/setConfig.html#setConfig-Bidder-Timeouts">timeout you configured</a> during setup will not be sent to the ad server.</p>
+<p class="pb-alert pb-alert-tip">You can also print this data to the console in <a href="#see-all-bids-in-the-console">table format</a> for easier reading.</p>
+<hr/>
+<h2 id="modify-or-inject-bid-responses-for-testing">Modify or inject bid responses for testing</h2>
+<p>Use the <a href="/dev-docs/modules/debugging.html">Debugging Module</a> to alter bids or
+fabricate test bids.</p>
+<hr/>
+<p><a name="pbs-stored-responses"></a></p>
+<h2 id="define-prebid-server-responses">Define Prebid Server Responses</h2>
+<p class="pb-alert pb-alert-important">This debugging approach currently only works for the Java version of Prebid Server.</p>
+<p>Here’s another scenario using the ‘debugging’ feature described in the previous section.</p>
+<p>This section covers cases in which a particular server-side bidder doesn’t always respond with a bid, or you want to try specific bid CPM values to verify line item setup.</p>
+<p>If you’re using Prebid Server (i.e. the <a href="/dev-docs/publisher-api-reference/setConfig.html#setConfig-Server-to-Server">s2sConfig</a> option), you can force it to respond with a particular canned response on any page by defining a storedAuctionResponse ID on the javascript console:</p>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nx">javascript</span> <span class="nx">console</span><span class="o">&gt;</span> <span class="nx">pbjs</span><span class="p">.</span><span class="nx">setConfig</span><span class="p">({</span>
+  <span class="na">debugging</span><span class="p">:</span> <span class="p">{</span>
+    <span class="na">enabled</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+    <span class="na">bidRequests</span><span class="p">:</span> <span class="p">[</span>
+         <span class="p">{</span><span class="na">adUnitCode</span><span class="p">:</span> <span class="dl">"</span><span class="s2">test-div</span><span class="dl">"</span><span class="p">,</span> <span class="na">storedAuctionResponse</span><span class="p">:</span> <span class="dl">"</span><span class="s2">bidderA-4cpm-bidderB-3.5cpm</span><span class="dl">"</span><span class="p">}</span>
+    <span class="p">]</span>
+  <span class="p">}</span>
+<span class="p">});</span>
+</code></pre></div></div>
+<p>Then simply reload the page.</p>
+<p>Your Prebid Server host company will have set up some responses in their Prebid Server’s database. They will provide
+the storedAuctionResponse IDs you can use, and can add other scenarios you’d like to test.</p>
+<p>As noted in the previous section, the debugging feature works by setting HTML local storage that persists for the session. To turn off debugging, set ‘enabled’ to false:</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>javascript console&gt; pbjs.setConfig({
+  debugging: {
+    enabled: false
+  }
+});
+</code></pre></div></div>
+<hr/>
+<h2 id="list-your-bids-and-bidders">List your Bids and Bidders</h2>
+<p>Open your browser console and type <code class="language-plaintext highlighter-rouge">pbjs.getBidResponses();</code> to see a list of the ad units that have been configured.  This also shows what bids have been returned from each of the bidder partners in chronological order as shown in the screenshot below.</p>
+<p>To see all of the winning bids, open your browser console and type <a href="/dev-docs/publisher-api-reference/getAllWinningBids.html"><code class="language-plaintext highlighter-rouge">pbjs.getAllWinningBids();</code></a>.</p>
+<p class="alert alert-danger">Keep in mind that any bid responses that come back after <a href="/dev-docs/publisher-api-reference/setConfig.html#setConfig-Bidder-Timeouts">the timeout you configured during setup</a> will not be sent to the ad server.</p>
+<p class="alert alert-success">You can also <a href="#see-all-bids-in-the-console">print this data to the console in table format</a> for easier reading.</p>
+<p><img alt="pbjs.getBidResponses() in browser console" class="pb-lg-img" src="/assets/images/overview/prebid-troubleshooting-guide/bids.png" title="pbjs.getBidResponses()"/></p>
+<hr/>
+<h2 id="see-all-bids-in-the-console">See all bids in the console</h2>
+<p>To print information about all of the bids that come in to the Console on any page that is running Prebid.js, follow these steps.</p>
+<p>Open the Chrome Dev Tools.  In the <strong>Sources</strong> tab, next to <strong>Content Scripts</strong>, click the <strong>»</strong> button and you can add <strong>Snippets</strong>:</p>
+<p><img alt="View Snippets in Dev Tools" class="pb-sm-img" src="/assets/images/dev-docs/troubleshooting-tips/01-view-snippets.png"/></p>
+<p><br/></p>
+<p>Right-click to add a <strong>New</strong> snippet:</p>
+<p><img alt="Add New Snippet in Dev Tools" class="pb-sm-img" src="/assets/images/dev-docs/troubleshooting-tips/02-add-new-snippet.png"/></p>
+<p><br/></p>
+<p>Paste in the following code using Control-V (or Command-V on Mac), and give the snippet a name, such as ‘show-all-bids’:</p>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">(</span><span class="kd">function</span><span class="p">()</span> <span class="p">{</span>
+  <span class="kd">function</span> <span class="nx">forEach</span><span class="p">(</span><span class="nx">responses</span><span class="p">,</span> <span class="nx">cb</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nb">Object</span><span class="p">.</span><span class="nx">keys</span><span class="p">(</span><span class="nx">responses</span><span class="p">).</span><span class="nx">forEach</span><span class="p">(</span><span class="kd">function</span><span class="p">(</span><span class="nx">adUnitCode</span><span class="p">)</span> <span class="p">{</span>
+      <span class="kd">var</span> <span class="nx">response</span> <span class="o">=</span> <span class="nx">responses</span><span class="p">[</span><span class="nx">adUnitCode</span><span class="p">];</span>
+      <span class="nx">response</span><span class="p">.</span><span class="nx">bids</span><span class="p">.</span><span class="nx">forEach</span><span class="p">(</span><span class="kd">function</span><span class="p">(</span><span class="nx">bid</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nx">cb</span><span class="p">(</span><span class="nx">adUnitCode</span><span class="p">,</span> <span class="nx">bid</span><span class="p">);</span>
+      <span class="p">});</span>
+    <span class="p">});</span>
+  <span class="p">}</span>
+  <span class="kd">var</span> <span class="nx">winners</span> <span class="o">=</span> <span class="nx">pbjs</span><span class="p">.</span><span class="nx">getAllWinningBids</span><span class="p">();</span>
+  <span class="kd">var</span> <span class="nx">output</span> <span class="o">=</span> <span class="p">[];</span>
+  <span class="nx">forEach</span><span class="p">(</span><span class="nx">pbjs</span><span class="p">.</span><span class="nx">getBidResponses</span><span class="p">(),</span> <span class="kd">function</span><span class="p">(</span><span class="nx">code</span><span class="p">,</span> <span class="nx">bid</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">output</span><span class="p">.</span><span class="nx">push</span><span class="p">({</span>
+      <span class="na">bid</span><span class="p">:</span> <span class="nx">bid</span><span class="p">,</span>
+      <span class="na">adunit</span><span class="p">:</span> <span class="nx">code</span><span class="p">,</span>
+      <span class="na">adId</span><span class="p">:</span> <span class="nx">bid</span><span class="p">.</span><span class="nx">adId</span><span class="p">,</span>
+      <span class="na">bidder</span><span class="p">:</span> <span class="nx">bid</span><span class="p">.</span><span class="nx">bidder</span><span class="p">,</span>
+      <span class="na">time</span><span class="p">:</span> <span class="nx">bid</span><span class="p">.</span><span class="nx">timeToRespond</span><span class="p">,</span>
+      <span class="na">cpm</span><span class="p">:</span> <span class="nx">bid</span><span class="p">.</span><span class="nx">cpm</span><span class="p">,</span>
+      <span class="na">msg</span><span class="p">:</span> <span class="nx">bid</span><span class="p">.</span><span class="nx">statusMessage</span><span class="p">,</span>
+      <span class="na">rendered</span><span class="p">:</span> <span class="o">!!</span><span class="nx">winners</span><span class="p">.</span><span class="nx">find</span><span class="p">(</span><span class="kd">function</span><span class="p">(</span><span class="nx">winner</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">return</span> <span class="nx">winner</span><span class="p">.</span><span class="nx">adId</span><span class="o">==</span><span class="nx">bid</span><span class="p">.</span><span class="nx">adId</span><span class="p">;</span>
+      <span class="p">})</span>
+    <span class="p">});</span>
+  <span class="p">});</span>
+  <span class="nx">forEach</span><span class="p">(</span><span class="nx">pbjs</span><span class="p">.</span><span class="nx">getNoBids</span> <span class="o">&amp;&amp;</span> <span class="nx">pbjs</span><span class="p">.</span><span class="nx">getNoBids</span><span class="p">()</span> <span class="o">||</span> <span class="p">{},</span> <span class="kd">function</span><span class="p">(</span><span class="nx">code</span><span class="p">,</span> <span class="nx">bid</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">output</span><span class="p">.</span><span class="nx">push</span><span class="p">({</span>
+      <span class="na">msg</span><span class="p">:</span> <span class="dl">"</span><span class="s2">no bid</span><span class="dl">"</span><span class="p">,</span>
+      <span class="na">adunit</span><span class="p">:</span> <span class="nx">code</span><span class="p">,</span>
+      <span class="na">adId</span><span class="p">:</span> <span class="nx">bid</span><span class="p">.</span><span class="nx">bidId</span><span class="p">,</span>
+      <span class="na">bidder</span><span class="p">:</span> <span class="nx">bid</span><span class="p">.</span><span class="nx">bidder</span>
+    <span class="p">});</span>
+  <span class="p">});</span>
+  <span class="k">if</span> <span class="p">(</span><span class="nx">output</span><span class="p">.</span><span class="nx">length</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nx">console</span><span class="p">.</span><span class="nx">table</span><span class="p">)</span> <span class="p">{</span>
+      <span class="nx">console</span><span class="p">.</span><span class="nx">table</span><span class="p">(</span><span class="nx">output</span><span class="p">);</span>
+    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+      <span class="k">for</span> <span class="p">(</span><span class="kd">var</span> <span class="nx">j</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">j</span> <span class="o">&lt;</span> <span class="nx">output</span><span class="p">.</span><span class="nx">length</span><span class="p">;</span> <span class="nx">j</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">output</span><span class="p">[</span><span class="nx">j</span><span class="p">]);</span>
+      <span class="p">}</span>
+    <span class="p">}</span>
+  <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nx">warn</span><span class="p">(</span><span class="dl">'</span><span class="s1">NO prebid responses</span><span class="dl">'</span><span class="p">);</span>
+  <span class="p">}</span>
+<span class="p">})();</span>
+</code></pre></div></div>
+<p><br/></p>
+<p>Right-click the snippet and choose <strong>Run</strong>:</p>
+<p><img alt="Run a Snippet in Dev Tools" class="pb-sm-img" src="/assets/images/dev-docs/troubleshooting-tips/03-run-snippet.png"/></p>
+<p><br/></p>
+<p>Check the output in Console to see the bids:</p>
+<p><img alt="See Snippet Output in Dev Tools" class="pb-sm-img" src="/assets/images/dev-docs/troubleshooting-tips/04-snippet-output.png"/></p>
+<hr/>
+<h2 id="see-all-winning-bids-in-the-console">See all winning bids in the console</h2>
+<p>To print information about all of the winning bids that come in to the Console on any page that is running Prebid.js, follow these steps.</p>
+<p>Open the Chrome Dev Tools.  In the <strong>Sources</strong> tab, next to <strong>Content Scripts</strong>, click the <strong>»</strong> button and you can add <strong>Snippets</strong>:</p>
+<p><img alt="View Snippets in Dev Tools" class="pb-sm-img" src="/assets/images/dev-docs/troubleshooting-tips/01-view-snippets.png"/></p>
+<p><br/></p>
+<p>Right-click to add a <strong>New</strong> snippet:</p>
+<p><img alt="Add New Snippet in Dev Tools" class="pb-sm-img" src="/assets/images/dev-docs/troubleshooting-tips/02-add-new-snippet.png"/></p>
+<p><br/></p>
+<p>Paste in the following code using Control-V (or Command-V on Mac), and give the snippet a name, such as ‘show-all-winning-bids’:</p>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">var</span> <span class="nx">bids</span> <span class="o">=</span> <span class="nx">pbjs</span><span class="p">.</span><span class="nx">getHighestCpmBids</span><span class="p">();</span>
+<span class="kd">var</span> <span class="nx">output</span> <span class="o">=</span> <span class="p">[];</span>
+<span class="k">for</span> <span class="p">(</span><span class="kd">var</span> <span class="nx">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&lt;</span> <span class="nx">bids</span><span class="p">.</span><span class="nx">length</span><span class="p">;</span> <span class="nx">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">b</span> <span class="o">=</span> <span class="nx">bids</span><span class="p">[</span><span class="nx">i</span><span class="p">];</span>
+    <span class="nx">output</span><span class="p">.</span><span class="nx">push</span><span class="p">({</span>
+        <span class="dl">'</span><span class="s1">adunit</span><span class="dl">'</span><span class="p">:</span> <span class="nx">b</span><span class="p">.</span><span class="nx">adUnitCode</span><span class="p">,</span> <span class="dl">'</span><span class="s1">adId</span><span class="dl">'</span><span class="p">:</span> <span class="nx">b</span><span class="p">.</span><span class="nx">adId</span><span class="p">,</span> <span class="dl">'</span><span class="s1">bidder</span><span class="dl">'</span><span class="p">:</span> <span class="nx">b</span><span class="p">.</span><span class="nx">bidder</span><span class="p">,</span>
+        <span class="dl">'</span><span class="s1">time</span><span class="dl">'</span><span class="p">:</span> <span class="nx">b</span><span class="p">.</span><span class="nx">timeToRespond</span><span class="p">,</span> <span class="dl">'</span><span class="s1">cpm</span><span class="dl">'</span><span class="p">:</span> <span class="nx">b</span><span class="p">.</span><span class="nx">cpm</span>
+    <span class="p">});</span>
+<span class="p">}</span>
+<span class="k">if</span> <span class="p">(</span><span class="nx">output</span><span class="p">.</span><span class="nx">length</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nx">console</span><span class="p">.</span><span class="nx">table</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nx">console</span><span class="p">.</span><span class="nx">table</span><span class="p">(</span><span class="nx">output</span><span class="p">);</span>
+    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+        <span class="k">for</span> <span class="p">(</span><span class="kd">var</span> <span class="nx">j</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">j</span> <span class="o">&lt;</span> <span class="nx">output</span><span class="p">.</span><span class="nx">length</span><span class="p">;</span> <span class="nx">j</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">output</span><span class="p">[</span><span class="nx">j</span><span class="p">]);</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nx">warn</span><span class="p">(</span><span class="dl">'</span><span class="s1">No prebid winners</span><span class="dl">'</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+<p><br/></p>
+<p>Right-click the snippet and choose <strong>Run</strong>:</p>
+<p><img alt="Run a Snippet in Dev Tools" class="pb-sm-img" src="/assets/images/dev-docs/troubleshooting-tips/03-run-snippet.png"/></p>
+<p><br/></p>
+<p>Check the output in Console to see the bids (note that this screenshot shows the output from “see all bids” but they’re very similar):</p>
+<p><img alt="See Snippet Output in Dev Tools" class="pb-sm-img" src="/assets/images/dev-docs/troubleshooting-tips/04-snippet-output.png"/></p>
+<hr/>
+<h2 id="verify-ad-server-targeting">Verify ad server targeting</h2>
+<p>After the auction on page has occurred, Prebid.js will set key-value targeting for the ad server for those bids that have been returned before the timeout you configured during setup.</p>
+<p>To see what values Prebid.js intends to send to the ad server, open your browser console and type <code class="language-plaintext highlighter-rouge">pbjs.getAdserverTargeting();</code> as shown below:</p>
+<p>Check for the list of key-values for the bidder.</p>
+<p><img alt="Verify ad server targeting" height="70%" src="/assets/images/troubleshooting/pbjs-verify-ad-server-targeting.png" width="70%"/></p>
+<hr/>
+<h2 id="check-the-ad-servers-auction">Check the Ad Server’s Auction</h2>
+<p>After the Prebid auction has occurred and key-values have been set for the ad server, the ad server will use the line items targeting those key-values within its auction.</p>
+<p>If you’re using GAM, you can verify this by using the <a href="https://support.google.com/dfp_sb/answer/2462712?hl=en">Google Publisher Console</a>, which can be accessed as follows:</p>
+<ul>
+<li>
+<p>Open your browser’s console and type <code class="language-plaintext highlighter-rouge">googletag.openConsole();</code></p>
+</li>
+<li>
+<p>Append <code class="language-plaintext highlighter-rouge">googfc</code> as a query parameter to the URL.  Then, click the <em>Delivery Diagnostics</em> option to reveal most of the information described below.</p>
+</li>
+</ul>
+<p>To make sure your ad server is set up correctly, answer the following questions:</p>
+<ul>
+<li>
+<p><strong>How many ads have been fetched for an ad unit?</strong> Ideally, only 1 ad will be requested on page load. If not, check for unnecessary extra calls to the ad server in your page’s source code.</p>
+<p><img alt="Google Publisher Console Ad fetch count" class="pb-sm-img" src="/assets/images/overview/prebid-troubleshooting-guide/ad-server-1.png" title="Google Publisher Console Ad fetch count"/></p>
+</li>
+<li>
+<p><strong>Are the key-values being set in the ad server?</strong> If not, review your page’s source code to ensure that the Prebid auction completes <strong>before</strong> sending the key-value targeting to the ad server.</p>
+<p><img alt="GAM Delivery Troubleshooting" class="pb-lg-img" src="/assets/images/overview/prebid-troubleshooting-guide/ad-server-2.png" title="GAM Delivery Troubleshooting"/></p>
+</li>
+<li>
+<p><strong>Has the ad server order been activated?</strong> If not, you’ll have to activate the order to see Prebid-delivered ads.</p>
+</li>
+<li>
+<p><strong>Are there other higher priority campaigns running within your ad server?</strong> Higher priority campaigns will prevent Prebid ads with a higher CPM bid from winning in the ad server’s auction. For testing purposes, you may want to pause these campaigns or have them excluded when the prebid key values are present.</p>
+</li>
+<li>
+<p><strong>Is there other remnant inventory in the ad server with a higher CPM that is winning?</strong> To test for this, you may want to use a test creative set up within a bidder partner that has a high CPM or create artificial demand with a <a href="/dev-docs/publisher-api-reference/bidderSettings.html">bidCPMadjustment</a>.</p>
+</li>
+<li>
+<p><strong>Have you set up all of the line items in the ad server to match the <a href="/dev-docs/examples/custom-price-buckets.html">setPriceGranularity setting</a> within Prebid.js?</strong>  All of the line items that correspond to your price granularity settings must be set up in your ad server.  When there are gaps in the price granularity of your line item setup, bids will be reduced according to the size of the gap.  For example, with <a href="/dev-docs/publisher-api-reference/setConfig.html#denseGranularityBucket">dense granularity</a>, a $3.32 bid will be sent to the ad server as $3.30.</p>
+</li>
+</ul>
+<hr/>
+<h2 id="look-for-the-winning-bid">Look for the Winning Bid</h2>
+<p>When a prebid line item wins the ad server’s auction, a <code class="language-plaintext highlighter-rouge">renderAd</code> event will be logged in the browser console. To see this event, you need to do either of the following before the auction:</p>
+<ul>
+<li>
+<p>Have typed <code class="language-plaintext highlighter-rouge">pbjs.logging=true</code> into your your browser console</p>
+</li>
+<li>
+<p>Appended <code class="language-plaintext highlighter-rouge">pbjs_debug=true</code> as a query parameter to the URL</p>
+</li>
+</ul>
+<p>When this event is logged, it shows that Prebid.js has requested to render the ad from the winning bidder partner, and that this partner’s bid has won both the Prebid and ad server auctions.</p>
+<p><img alt="renderAd event in browser console" class="pb-lg-img" src="/assets/images/overview/prebid-troubleshooting-guide/render-ad.png" title="renderAd event in browser console"/></p>
+<hr/>
+<h2 id="common-bid-response-parameters">Common Bid Response Parameters</h2>
+<p>The following parameters in the <code class="language-plaintext highlighter-rouge">bidResponse</code> object are common across all bidders.</p>
+<table class="table table-bordered table-striped">
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-plaintext highlighter-rouge">bidder</code></td>
+<td>String</td>
+<td>Unique bidder code used by ad server’s line items to identify the bidder</td>
+<td><code class="language-plaintext highlighter-rouge">"msft"</code></td>
+</tr>
+<tr>
+<td><code class="language-plaintext highlighter-rouge">adId</code></td>
+<td>String</td>
+<td>Unique identifier of a bid creative. Used by the line item’s creative as in <a href="/adops/gam-creative-banner-sbs.html">this example</a></td>
+<td><code class="language-plaintext highlighter-rouge">"123"</code></td>
+</tr>
+<tr>
+<td><code class="language-plaintext highlighter-rouge">pbLg</code></td>
+<td>String</td>
+<td>Low granularity price bucket: $0.50 increment, capped at $5, floored to 2 decimal places (0.50, 1.00, 1.50, …, 5.00)</td>
+<td><code class="language-plaintext highlighter-rouge">"1.50"</code></td>
+</tr>
+<tr>
+<td><code class="language-plaintext highlighter-rouge">pbMg</code></td>
+<td>String</td>
+<td>Medium granularity price bucket: 0.10 increment, capped at $20, floored to 2 decimal places (0.10, 0.20, …, 19.90, 20.00)</td>
+<td><code class="language-plaintext highlighter-rouge">"1.60"</code></td>
+</tr>
+<tr>
+<td><code class="language-plaintext highlighter-rouge">pbHg</code></td>
+<td>String</td>
+<td>High granularity price bucket: 0.01 increment, capped at $20, floored to 2 decimal places (0.01, 0.02, …, 19.99, 20.00)</td>
+<td><code class="language-plaintext highlighter-rouge">"1.61"</code></td>
+</tr>
+<tr>
+<td><code class="language-plaintext highlighter-rouge">size</code></td>
+<td>String</td>
+<td>Size of the bid creative; concatenation of width and height by ‘x’</td>
+<td><code class="language-plaintext highlighter-rouge">"300x250"</code></td>
+</tr>
+<tr>
+<td><code class="language-plaintext highlighter-rouge">width</code></td>
+<td>Integer</td>
+<td>Width of the bid creative in pixels</td>
+<td><code class="language-plaintext highlighter-rouge">300</code></td>
+</tr>
+<tr>
+<td><code class="language-plaintext highlighter-rouge">height</code></td>
+<td>Integer</td>
+<td>Height of the bid creative in pixels</td>
+<td><code class="language-plaintext highlighter-rouge">250</code></td>
+</tr>
+<tr>
+<td><code class="language-plaintext highlighter-rouge">adTag</code></td>
+<td>String</td>
+<td>Creative’s payload in HTML</td>
+<td><code class="language-plaintext highlighter-rouge">"&lt;html&gt;&lt;body&gt;&lt;img src=\"https://cdn.com/creative.png\"&gt;&lt;/body&gt;&lt;/html&gt;"</code></td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h2 id="configure-auction-options-with-logging">Configure Auction Options with Logging</h2>
+<p>The below snippet can be added to your page to better understand the Auction when including secondary bidders. This will help visualize when and if secondary bidders return with bids in time or outside of the auction.</p>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nx">pbjs</span><span class="p">.</span><span class="nx">que</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="kd">function</span><span class="p">()</span> <span class="p">{</span>
+  <span class="nx">pbjs</span><span class="p">.</span><span class="nx">addAdUnits</span><span class="p">(</span><span class="nx">adUnits</span><span class="p">);</span>
+  <span class="nx">pbjs</span><span class="p">.</span><span class="nx">aliasBidder</span><span class="p">(</span><span class="dl">'</span><span class="s1">msft</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">waitForMe</span><span class="dl">'</span><span class="p">);</span>
+  <span class="nx">pbjs</span><span class="p">.</span><span class="nx">aliasBidder</span><span class="p">(</span><span class="dl">'</span><span class="s1">rubicon</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">doNotWaitForMe</span><span class="dl">'</span><span class="p">);</span>
+  <span class="nx">pbjs</span><span class="p">.</span><span class="nx">setConfig</span><span class="p">({</span>
+      <span class="dl">'</span><span class="s1">auctionOptions</span><span class="dl">'</span><span class="p">:</span> <span class="p">{</span>
+          <span class="dl">'</span><span class="s1">secondaryBidders</span><span class="dl">'</span><span class="p">:</span> <span class="p">[</span><span class="dl">'</span><span class="s1">doNotWaitForMe</span><span class="dl">'</span><span class="p">]</span>
+      <span class="p">}</span>
+  <span class="p">})</span>
+  <span class="nx">auctionOptionsLogging</span><span class="p">();</span> <span class="c1">// include for logging</span>
+  <span class="nx">pbjs</span><span class="p">.</span><span class="nx">requestBids</span><span class="p">({</span>
+      <span class="na">bidsBackHandler</span><span class="p">:</span> <span class="nx">sendAdserverRequest</span><span class="p">,</span>
+      <span class="na">timeout</span><span class="p">:</span> <span class="nx">PREBID_TIMEOUT</span>
+  <span class="p">});</span>
+<span class="p">});</span>
+
+<span class="c1">// must run before requestBids is invoked</span>
+<span class="kd">function</span> <span class="nx">auctionOptionsLogging</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nx">pbjs</span><span class="p">.</span><span class="nx">onEvent</span><span class="p">(</span><span class="dl">'</span><span class="s1">auctionInit</span><span class="dl">'</span><span class="p">,</span> <span class="nx">auction</span> <span class="o">=&gt;</span> <span class="p">{</span>
+        <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">`Auction Options: Auction Start at </span><span class="p">${</span><span class="nx">auction</span><span class="p">.</span><span class="nx">timestamp</span><span class="p">}</span><span class="s2"> - </span><span class="p">${</span><span class="nx">auction</span><span class="p">.</span><span class="nx">auctionId</span><span class="p">}</span><span class="s2">`</span><span class="p">);</span>
+    <span class="p">})</span>
+
+    <span class="nx">pbjs</span><span class="p">.</span><span class="nx">onEvent</span><span class="p">(</span><span class="dl">'</span><span class="s1">bidRequested</span><span class="dl">'</span><span class="p">,</span> <span class="nx">bidderRequest</span> <span class="o">=&gt;</span> <span class="p">{</span>
+        <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">`Auction Options: Bid Requested from </span><span class="p">${</span><span class="nx">bidderRequest</span><span class="p">.</span><span class="nx">bidderCode</span><span class="p">}</span><span class="s2"> at </span><span class="p">${</span><span class="nx">bidderRequest</span><span class="p">.</span><span class="nx">start</span><span class="p">}</span><span class="s2"> - </span><span class="p">${</span><span class="nx">bidderRequest</span><span class="p">.</span><span class="nx">auctionId</span><span class="p">}</span><span class="s2">`</span><span class="p">);</span>
+    <span class="p">})</span>
+
+    <span class="nx">pbjs</span><span class="p">.</span><span class="nx">onEvent</span><span class="p">(</span><span class="dl">'</span><span class="s1">bidResponse</span><span class="dl">'</span><span class="p">,</span> <span class="nx">bid</span> <span class="o">=&gt;</span> <span class="p">{</span>
+        <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">`Auction Options: Bid Response from </span><span class="p">${</span><span class="nx">bid</span><span class="p">.</span><span class="nx">bidderCode</span><span class="p">}</span><span class="s2"> at </span><span class="p">${</span><span class="nb">Date</span><span class="p">.</span><span class="nx">now</span><span class="p">()}</span><span class="s2"> in </span><span class="p">${</span><span class="nx">bid</span><span class="p">.</span><span class="nx">responseTimestamp</span> <span class="o">-</span> <span class="nx">bid</span><span class="p">.</span><span class="nx">requestTimestamp</span><span class="p">}</span><span class="s2">ms - </span><span class="p">${</span><span class="nx">bid</span><span class="p">.</span><span class="nx">auctionId</span><span class="p">}</span><span class="s2">`</span><span class="p">);</span>
+    <span class="p">})</span>
+
+    <span class="nx">pbjs</span><span class="p">.</span><span class="nx">onEvent</span><span class="p">(</span><span class="dl">'</span><span class="s1">noBid</span><span class="dl">'</span><span class="p">,</span> <span class="nx">bid</span> <span class="o">=&gt;</span> <span class="p">{</span>
+        <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">`Auction Options: No Bid from </span><span class="p">${</span><span class="nx">bid</span><span class="p">.</span><span class="nx">bidder</span><span class="p">}</span><span class="s2"> - </span><span class="p">${</span><span class="nx">bid</span><span class="p">.</span><span class="nx">auctionId</span><span class="p">}</span><span class="s2">`</span><span class="p">);</span>
+    <span class="p">})</span>
+
+    <span class="nx">pbjs</span><span class="p">.</span><span class="nx">onEvent</span><span class="p">(</span><span class="dl">'</span><span class="s1">bidderDone</span><span class="dl">'</span><span class="p">,</span> <span class="nx">bidderRequest</span> <span class="o">=&gt;</span> <span class="p">{</span>
+        <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">`Auction Options: Bidder </span><span class="p">${</span><span class="nx">bidderRequest</span><span class="p">.</span><span class="nx">bidderCode</span><span class="p">}</span><span class="s2"> Done in </span><span class="p">${</span><span class="nb">Date</span><span class="p">.</span><span class="nx">now</span><span class="p">()</span> <span class="o">-</span> <span class="nx">bidderRequest</span><span class="p">.</span><span class="nx">start</span><span class="p">}</span><span class="s2">ms - </span><span class="p">${</span><span class="nx">bidderRequest</span><span class="p">.</span><span class="nx">auctionId</span><span class="p">}</span><span class="s2">`</span><span class="p">);</span>
+    <span class="p">})</span>
+
+    <span class="nx">pbjs</span><span class="p">.</span><span class="nx">onEvent</span><span class="p">(</span><span class="dl">'</span><span class="s1">bidTimeout</span><span class="dl">'</span><span class="p">,</span> <span class="nx">timedOutBidders</span> <span class="o">=&gt;</span> <span class="p">{</span>
+        <span class="kd">let</span> <span class="nx">auctionId</span> <span class="o">=</span> <span class="nx">timedOutBidders</span><span class="p">.</span><span class="nx">length</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="p">?</span> <span class="nx">timedOutBidders</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="nx">auctionId</span> <span class="p">:</span> <span class="mi">0</span>
+        <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">`Auction Options: Auction End! Timed Out! Bidders: </span><span class="p">${</span><span class="nb">Array</span><span class="p">.</span><span class="k">from</span><span class="p">(</span><span class="k">new</span> <span class="nb">Set</span><span class="p">(</span><span class="nx">timedOutBidders</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="nx">each</span> <span class="o">=&gt;</span> <span class="nx">each</span><span class="p">.</span><span class="nx">bidder</span><span class="p">))).</span><span class="nx">join</span><span class="p">(</span><span class="dl">'</span><span class="s1">,</span><span class="dl">'</span><span class="p">)}</span><span class="s2"> - </span><span class="p">${</span><span class="nx">auctionId</span><span class="p">}</span><span class="s2">`</span><span class="p">);</span>
+    <span class="p">})</span>
+
+    <span class="nx">pbjs</span><span class="p">.</span><span class="nx">onEvent</span><span class="p">(</span><span class="dl">'</span><span class="s1">bidderError</span><span class="dl">'</span><span class="p">,</span> <span class="p">({</span> <span class="nx">error</span><span class="p">,</span> <span class="nx">bidderRequest</span> <span class="p">})</span> <span class="o">=&gt;</span> <span class="p">{</span>
+        <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">`Auction Error: Bidder </span><span class="p">${</span><span class="nx">bidderRequest</span><span class="p">.</span><span class="nx">bidderCode</span><span class="p">}</span><span class="s2"> responded with </span><span class="p">${</span><span class="nx">error</span><span class="p">.</span><span class="nx">status</span><span class="p">}</span><span class="s2"> </span><span class="p">${</span><span class="nx">error</span><span class="p">.</span><span class="nx">statusText</span><span class="p">}</span><span class="s2"> - </span><span class="p">${</span><span class="nx">bidderRequest</span><span class="p">.</span><span class="nx">auctionId</span><span class="p">}</span><span class="s2">`</span><span class="p">);</span>
+    <span class="p">})</span>
+
+    <span class="nx">pbjs</span><span class="p">.</span><span class="nx">onEvent</span><span class="p">(</span><span class="dl">'</span><span class="s1">auctionEnd</span><span class="dl">'</span><span class="p">,</span> <span class="nx">auction</span> <span class="o">=&gt;</span> <span class="p">{</span>
+        <span class="kd">let</span> <span class="nx">auctionId</span> <span class="o">=</span> <span class="nx">auction</span><span class="p">.</span><span class="nx">bidderRequests</span><span class="p">.</span><span class="nx">length</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="p">?</span> <span class="nx">auction</span><span class="p">.</span><span class="nx">bidderRequests</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="nx">auctionId</span> <span class="p">:</span> <span class="mi">0</span>
+        <span class="kd">let</span> <span class="nx">auctionStart</span> <span class="o">=</span> <span class="nx">auction</span><span class="p">.</span><span class="nx">bidderRequests</span><span class="p">.</span><span class="nx">length</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="p">?</span> <span class="nx">auction</span><span class="p">.</span><span class="nx">bidderRequests</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="nx">auctionStart</span> <span class="p">:</span> <span class="mi">0</span>
+        <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">`Auction Options: Auction End! After </span><span class="p">${</span><span class="nb">Date</span><span class="p">.</span><span class="nx">now</span><span class="p">()</span> <span class="o">-</span> <span class="nx">auctionStart</span><span class="p">}</span><span class="s2">ms - </span><span class="p">${</span><span class="nx">auctionId</span><span class="p">}</span><span class="s2">`</span><span class="p">);</span>
+        <span class="nx">auctionOptionsLog</span><span class="p">(</span><span class="nx">auctionId</span><span class="p">)</span>
+    <span class="p">})</span>
+
+    <span class="kd">function</span> <span class="nx">auctionOptionsLog</span><span class="p">(</span><span class="nx">auctionId</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">let</span> <span class="nx">winners</span> <span class="o">=</span> <span class="nx">pbjs</span><span class="p">.</span><span class="nx">getAllWinningBids</span><span class="p">();</span>
+        <span class="kd">let</span> <span class="nx">output</span> <span class="o">=</span> <span class="p">[];</span>
+        <span class="kd">let</span> <span class="nx">auctionTime</span> <span class="o">=</span> <span class="nx">pbjs</span><span class="p">.</span><span class="nx">getConfig</span><span class="p">(</span><span class="dl">'</span><span class="s1">bidderTimeout</span><span class="dl">'</span><span class="p">);</span>
+        <span class="kd">const</span> <span class="nx">config</span> <span class="o">=</span> <span class="nx">pbjs</span><span class="p">.</span><span class="nx">getConfig</span><span class="p">(</span><span class="dl">'</span><span class="s1">auctionOptions</span><span class="dl">'</span><span class="p">);</span>
+
+        <span class="nx">populateData</span><span class="p">();</span>
+        <span class="nx">displayData</span><span class="p">();</span>
+
+        <span class="kd">function</span> <span class="nx">populateData</span><span class="p">()</span> <span class="p">{</span>
+            <span class="kd">function</span> <span class="nx">forEach</span><span class="p">(</span><span class="nx">responses</span><span class="p">,</span> <span class="nx">cb</span><span class="p">)</span> <span class="p">{</span>
+                <span class="nb">Object</span><span class="p">.</span><span class="nx">keys</span><span class="p">(</span><span class="nx">responses</span><span class="p">).</span><span class="nx">forEach</span><span class="p">(</span><span class="kd">function</span> <span class="p">(</span><span class="nx">adUnitCode</span><span class="p">)</span> <span class="p">{</span>
+                    <span class="kd">var</span> <span class="nx">response</span> <span class="o">=</span> <span class="nx">responses</span><span class="p">[</span><span class="nx">adUnitCode</span><span class="p">];</span>
+                    <span class="nx">response</span><span class="p">.</span><span class="nx">bids</span><span class="p">.</span><span class="nx">forEach</span><span class="p">(</span><span class="kd">function</span> <span class="p">(</span><span class="nx">bid</span><span class="p">)</span> <span class="p">{</span>
+                        <span class="nx">cb</span><span class="p">(</span><span class="nx">adUnitCode</span><span class="p">,</span> <span class="nx">bid</span><span class="p">);</span>
+                    <span class="p">});</span>
+                <span class="p">});</span>
+            <span class="p">}</span>
+
+            <span class="nx">forEach</span><span class="p">(</span><span class="nx">pbjs</span><span class="p">.</span><span class="nx">getBidResponses</span><span class="p">(),</span> <span class="kd">function</span> <span class="p">(</span><span class="nx">code</span><span class="p">,</span> <span class="nx">bid</span><span class="p">)</span> <span class="p">{</span>
+                <span class="nx">output</span><span class="p">.</span><span class="nx">push</span><span class="p">({</span>
+                    <span class="dl">"</span><span class="s2">Auction Options</span><span class="dl">"</span><span class="p">:</span> <span class="nx">auctionId</span><span class="p">,</span>
+                    <span class="na">bid</span><span class="p">:</span> <span class="nx">bid</span><span class="p">,</span>
+                    <span class="na">adunit</span><span class="p">:</span> <span class="nx">code</span><span class="p">,</span>
+                    <span class="na">adId</span><span class="p">:</span> <span class="nx">bid</span><span class="p">.</span><span class="nx">adId</span><span class="p">,</span>
+                    <span class="na">bidder</span><span class="p">:</span> <span class="nx">bid</span><span class="p">.</span><span class="nx">bidder</span><span class="p">,</span>
+                    <span class="na">secondary</span><span class="p">:</span> <span class="nx">config</span><span class="p">.</span><span class="nx">secondaryBidders</span><span class="p">.</span><span class="nx">includes</span><span class="p">(</span><span class="nx">bid</span><span class="p">.</span><span class="nx">bidder</span><span class="p">),</span>
+                    <span class="na">time</span><span class="p">:</span> <span class="nx">bid</span><span class="p">.</span><span class="nx">timeToRespond</span><span class="p">,</span>
+                    <span class="na">auctionTimeout</span><span class="p">:</span> <span class="nx">auctionTime</span><span class="p">,</span>
+                    <span class="na">cpm</span><span class="p">:</span> <span class="nx">bid</span><span class="p">.</span><span class="nx">cpm</span><span class="p">,</span>
+                    <span class="na">msg</span><span class="p">:</span> <span class="nx">bid</span><span class="p">.</span><span class="nx">statusMessage</span><span class="p">,</span>
+                    <span class="na">rendered</span><span class="p">:</span> <span class="o">!!</span><span class="nx">winners</span><span class="p">.</span><span class="nx">find</span><span class="p">(</span><span class="kd">function</span> <span class="p">(</span><span class="nx">winner</span><span class="p">)</span> <span class="p">{</span>
+                        <span class="k">return</span> <span class="nx">winner</span><span class="p">.</span><span class="nx">adId</span> <span class="o">==</span> <span class="nx">bid</span><span class="p">.</span><span class="nx">adId</span><span class="p">;</span>
+                    <span class="p">})</span>
+                <span class="p">});</span>
+            <span class="p">});</span>
+
+
+            <span class="nx">forEach</span><span class="p">(</span><span class="nx">pbjs</span><span class="p">.</span><span class="nx">getNoBids</span> <span class="o">&amp;&amp;</span> <span class="nx">pbjs</span><span class="p">.</span><span class="nx">getNoBids</span><span class="p">()</span> <span class="o">||</span> <span class="p">{},</span> <span class="kd">function</span> <span class="p">(</span><span class="nx">code</span><span class="p">,</span> <span class="nx">bid</span><span class="p">)</span> <span class="p">{</span>
+                <span class="nx">output</span><span class="p">.</span><span class="nx">push</span><span class="p">({</span>
+                    <span class="dl">"</span><span class="s2">Auction Options</span><span class="dl">"</span><span class="p">:</span> <span class="nx">auctionId</span><span class="p">,</span>
+                    <span class="na">msg</span><span class="p">:</span> <span class="dl">"</span><span class="s2">no bid</span><span class="dl">"</span><span class="p">,</span>
+                    <span class="na">adunit</span><span class="p">:</span> <span class="nx">code</span><span class="p">,</span>
+                    <span class="na">adId</span><span class="p">:</span> <span class="nx">bid</span><span class="p">.</span><span class="nx">bidId</span><span class="p">,</span>
+                    <span class="na">bidder</span><span class="p">:</span> <span class="nx">bid</span><span class="p">.</span><span class="nx">bidder</span><span class="p">,</span>
+                    <span class="na">secondary</span><span class="p">:</span> <span class="nx">config</span><span class="p">.</span><span class="nx">secondaryBidders</span><span class="p">.</span><span class="nx">includes</span><span class="p">(</span><span class="nx">bid</span><span class="p">.</span><span class="nx">bidder</span><span class="p">),</span>
+                <span class="p">});</span>
+            <span class="p">});</span>
+        <span class="p">}</span>
+
+        <span class="kd">function</span> <span class="nx">displayData</span><span class="p">()</span> <span class="p">{</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nx">output</span><span class="p">.</span><span class="nx">length</span><span class="p">)</span> <span class="p">{</span>
+                <span class="k">if</span> <span class="p">(</span><span class="nx">console</span><span class="p">.</span><span class="nx">table</span><span class="p">)</span> <span class="p">{</span>
+                    <span class="nx">console</span><span class="p">.</span><span class="nx">table</span><span class="p">(</span><span class="nx">output</span><span class="p">);</span>
+                <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+                    <span class="k">for</span> <span class="p">(</span><span class="kd">var</span> <span class="nx">j</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">j</span> <span class="o">&lt;</span> <span class="nx">output</span><span class="p">.</span><span class="nx">length</span><span class="p">;</span> <span class="nx">j</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+                        <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">output</span><span class="p">[</span><span class="nx">j</span><span class="p">]);</span>
+                    <span class="p">}</span>
+                <span class="p">}</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+<h2 id="related-topics">Related Topics</h2>
+<ul class="no_toc">
+<li><a href="/dev-docs/common-issues.html">Common Setup Issues</a></li>
+</ul>
+</div>
+</div>
+</div>
+
+</div>
+<footer class="pb-footer">
+<div class="container">
+<div class="row">
+<div class="col-sm-8">
+<p>All demos, instructions, documentation and code included on the Prebid.org website are released under the <a href="http://www.apache.org/licenses/LICENSE-2.0" target="_blank">Apache License</a>.</p>
+</div>
+<div class="col-sm-3 offset-sm-1">
+<p>Copyright© 2026 Prebid.org | <a href="https://prebid.org/privacy-policy/">Privacy Policy</a></p>
+</div>
+</div>
+</div>
+<div id="prebid-google-analytics-consent" style="display: none;"></div>
+</footer>
+
+
+
+</body>
+</html>
