@@ -2,6 +2,8 @@ name: adops-demo
 services:
   api:
     build: .
+    environment:
+      ADOPS_API_KEY: ${ADOPS_API_KEY:?Set a reader key}
     volumes:
       - ./data:/srv/data:ro
       - index:/srv/data/indexes
@@ -14,6 +16,7 @@ services:
     build: .
     command: streamlit run frontend/main.py --server.address 0.0.0.0 --browser.gatherUsageStats false
     environment:
+      ADOPS_API_KEY: ${ADOPS_API_KEY:?Set a reader key}
       API_URL: http://api:8000
       DEMO_PASSWORD: ${DEMO_PASSWORD:?Set a demo password}
     ports: ["127.0.0.1:8502:8501"]

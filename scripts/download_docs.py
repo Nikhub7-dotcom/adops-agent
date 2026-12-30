@@ -13,6 +13,7 @@ from dataclasses import asdict, dataclass
 from typing import Optional
 
 import requests
+from bs4 import BeautifulSoup, Comment
 
 from app.config import get_settings
 from app.logging_config import setup_logging
@@ -70,6 +71,15 @@ SOURCES: list[Source] = [
 ]
 
 
+def clean_html(content: bytes) -> bytes:
+    soup = BeautifulSoup(content, "lxml")
+    for script in soup.find_all("script"):
+        script.decompose()
+    for comment in soup.find_all(string=lambda value: isinstance(value, Comment)):
+        comment.extract()
+    return soup.encode("utf-8")
+
+
 def download(source: Source, session: requests.Session, dest_dir, force: bool) -> str:
     dest = dest_dir / source.file_name
     if dest.exists() and not force:
@@ -78,7 +88,7 @@ def download(source: Source, session: requests.Session, dest_dir, force: bool) -
     resp.raise_for_status()
     if len(resp.content) < MIN_BYTES:
         raise ValueError(f"suspiciously small response ({len(resp.content)} bytes)")
-    dest.write_bytes(resp.content)
+    dest.write_bytes(clean_html(resp.content) if source.doc_type == "html" else resp.content)
     return f"downloaded ({len(resp.content) / 1024:.0f} KB)"
 
 

@@ -4,7 +4,10 @@ services:
       context: .
       args:
         HYBRID: ${HYBRID:-false}
+    networks: [default, vectors]
     environment:
+      ADOPS_API_KEY: ${ADOPS_API_KEY:?Set a reader key}
+      ADOPS_ADMIN_KEY: ${ADOPS_ADMIN_KEY:-}
       HYBRID: ${HYBRID:-false}
       GENERATE: ${GENERATE:-false}
       GROQ_API_KEY: ${GROQ_API_KEY:-}
@@ -16,13 +19,20 @@ services:
     build: .
     command: streamlit run frontend/main.py --server.address 0.0.0.0
     environment:
+      ADOPS_API_KEY: ${ADOPS_API_KEY:?Set a reader key}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-}
       API_URL: http://api:8000
     ports: ["127.0.0.1:8501:8501"]
     depends_on: [api]
   qdrant:
-    image: qdrant/qdrant:v1.14.1
+    image: qdrant/qdrant:v1.15.6
+    networks: [vectors]
     profiles: [hybrid]
     volumes:
       - vectors:/qdrant/storage
 volumes:
   vectors:
+
+networks:
+  vectors:
+    internal: true

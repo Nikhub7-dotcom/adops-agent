@@ -1,9 +1,14 @@
 import hmac
 import os
 
+from pathlib import Path
+
+from dotenv import load_dotenv
 import requests
 import streamlit as st
 
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")
+key = os.getenv("ADOPS_API_KEY", "")
 api = os.getenv("API_URL", "http://127.0.0.1:8000").rstrip("/")
 st.set_page_config(page_title="AdOps | Troubleshooting")
 password = os.getenv("DEMO_PASSWORD")
@@ -38,11 +43,7 @@ try:
     status = requests.get(api + "/health", timeout=5)
     status.raise_for_status()
     if not status.json()["indexed"]:
-        st.info("First-time setup: build the searchable documentation library before asking a question.")
-        if st.button("Build documentation index", type="primary"):
-            with st.spinner("Reading source documents..."):
-                requests.post(api + "/ingest", timeout=1800).raise_for_status()
-            st.rerun()
+        st.info("Ask an administrator to build the documentation index.")
         st.stop()
     st.subheader("Ask a question")
     st.caption("Choose an example to edit, or describe your own issue below.")
@@ -59,7 +60,8 @@ try:
         st.warning("Enter a question or choose an example above.")
     if submit and q.strip():
         with st.spinner("Checking documentation..."):
-            response = requests.post(api + "/ask", json={"question": q}, timeout=300)
+            response = requests.post(api + "/ask", json={"question": q}, timeout=300,
+                                     headers={"Authorization": f"Bearer {key}"}, allow_redirects=False)
             response.raise_for_status()
             data = response.json()
         st.caption(data["category"].replace("_", " ").upper())

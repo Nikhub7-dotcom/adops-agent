@@ -8,3 +8,17 @@ data/indexes/
 .DS_Store
 adops-env/data/raw/
 adops-env/
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*credential*.json
+*service-account*.json
+*service_account*.json
+*secret*.json
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+*Resume*.pdf

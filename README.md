@@ -64,6 +64,9 @@ Use Python 3.12 with SQLite FTS5. From the repository root in PowerShell, run
 
 ```powershell
 python -m venv .venv
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+# For each blank ADOPS key in .env, generate a separate value with this command
+python -c "import secrets; print(secrets.token_hex(32))"
 .venv/Scripts/python -m pip install -r requirements.txt
 .venv/Scripts/python -m app.search
 .venv/Scripts/python -m uvicorn app.api:app
@@ -71,6 +74,14 @@ python -m venv .venv
 
 In a second terminal run `.venv/Scripts/python -m streamlit run frontend/main.py`.
 Open http://localhost:8501 or the API explorer at http://localhost:8000/docs.
+Set ADOPS_API_KEY and ADOPS_ADMIN_KEY to distinct random values of at least 32 characters.
+Streamlit uses the reader key server-side. Leave the admin key blank to disable HTTP ingestion.
+Send the reader key in the `Authorization: Bearer <key>` header for questions and sources.
+Only the admin key can rebuild the index. Health is public. Each API process allows
+20 questions, 60 source listings and 2 rebuilds per rolling minute across all callers.
+For public deployments use HTTPS, protect Streamlit with DEMO_PASSWORD and enforce
+shared limits and request size caps at the proxy. Restart both services after key changes.
+
 POST /ask accepts `{"question":"VAST error 303"}`. GET /health reports local index presence.
 GET /sources lists the manifest. POST /ingest rebuilds the index from data/raw.
 
@@ -80,9 +91,9 @@ Copy .env.example to .env only if you have no existing configuration.
 
 - Set GENERATE=true and supply GROQ_API_KEY to send questions and retrieved passages to Groq.
 - For semantic search install requirements-models.txt with pip, start Qdrant at QDRANT_URL, and set HYBRID=true. Initial model loading requires internet access. Rebuild the index after enabling hybrid mode or changing models. Use a dedicated collection per corpus and model.
-- Restart the API after configuration changes. Keep the unauthenticated services private.
+- Restart the API after configuration changes. Keep Qdrant private. Redaction covers common credentials, URLs, emails, IPv4 addresses and long numbers. Omit confidential data because pattern matching can miss it.
 
-For Docker, run `docker compose up --build` and build the index from the UI.
+For Docker, run `docker compose up --build` then run `docker compose exec api python -m app.search` to build the index.
 For hybrid Docker set HYBRID=true in .env and use `docker compose --profile hybrid up --build`.
 If a local index already exists, POST /ingest to populate the container's Qdrant volume.
 Documents are mounted from data and excluded from image builds. Check manifest license notes before sharing.
@@ -112,7 +123,7 @@ Hybrid mode also benchmarks dense, fused and reranked retrieval separately.
 
 ## Temporary password-protected Docker demo
 
-From PowerShell with Docker Desktop running, use
+Configure the reader key as above. From PowerShell with Docker Desktop running, use
 
 ```powershell
 $env:DEMO_PASSWORD = [guid]::NewGuid().ToString("N")

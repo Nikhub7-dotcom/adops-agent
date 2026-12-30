@@ -18,6 +18,8 @@ class Settings(BaseSettings):
     )
 
     # --- Secrets (required / optional) ---
+    adops_api_key: SecretStr = SecretStr("")
+    adops_admin_key: SecretStr = SecretStr("")
     hybrid: bool = False
     generate: bool = False
     groq_api_key: SecretStr = SecretStr("")
