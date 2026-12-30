@@ -58,6 +58,8 @@ flowchart LR
 
 ## Run locally
 
+After initial setup, run `./start.ps1` in PowerShell and open http://127.0.0.1:8501. This starts the local API in the background if needed and runs Streamlit in the terminal. The API stays running when Streamlit stops.
+
 Use Python 3.12 with SQLite FTS5. From the repository root in PowerShell, run
 
 ```powershell
