@@ -40,7 +40,8 @@ with st.expander("What can I troubleshoot?"):
         "Leave out credentials and private customer data."
     )
 try:
-    status = requests.get(api + "/health", timeout=5)
+    with st.spinner("Starting the server. Please wait up to 90 seconds..."):
+        status = requests.get(api + "/health", timeout=90)
     status.raise_for_status()
     if not status.json()["indexed"]:
         st.info("Ask an administrator to build the documentation index.")
